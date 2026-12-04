@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FaceAudit & Looksmaxing Pro</title>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0f172a;
+      --bg-panel: #162033;
+      --border: #26334d;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 40px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--primary);
+    }
+
+    .badge-ready {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Main Grid */
+    .container {
+      max-width: 1180px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Action Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .action-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      transition: 0.2s ease;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .btn-live {
+      grid-column: span 2;
+      background: rgba(79, 70, 229, 0.2);
+      border-color: rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+    }
+
+    @media (min-width: 520px) {
+      .btn-live {
+        grid-column: span 1;
+      }
+    }
+
+    .file-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Visual Stage */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 540px;
+      background: #050810;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stage-box canvas,
+    .stage-box video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 10;
+    }
+
+    .empty-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 300px;
+      margin-bottom: 16px;
+    }
+
+    .btn-demo {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .live-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(7, 11, 20, 0.9);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .live-bar button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .loupe {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 100px !important;
+      height: 100px !important;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mode Switcher */
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .modes-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .mode-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    /* Sliders Box */
+    .sim-box {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .sliders-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .btn-save {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .metric-title {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .metric-val.green {
+      color: var(--emerald);
+    }
+
+    .note-box {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Exercises */
+    .ex-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .ex-tab {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ex-tab.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    .ex-card {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ex-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ex-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ex-reps {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .ex-target {
+      font-size: 11px;
+      color: #fcd34d;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .ex-svg {
+      width: 100%;
+      height: 125px;
+      background: #050810;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ex-steps {
+      padding-right: 18px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .ex-steps li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">FA</div>
+        <div>
+          <div class="brand-title">FaceAudit & Looksmaxing Pro</div>
+          <div class="brand-sub">الفلتر العاكس الحقيقي • تحليل التناسق • محاكاة ما بعد التمارين</div>
+        </div>
+      </div>
+      <span class="badge-ready">جاهز للعمل</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column -->
+    <div class="col-stack">
+      <div class="action-grid">
+        <label class="btn btn-primary">
+          <span>🖼️ رفع صورة</span>
+          <input id="galleryInput" type="file" accept="image/*" class="file-overlay" />
+        </label>
+
+        <label class="btn">
+          <span>📸 كاميرا الهاتف</span>
+          <input id="cameraCaptureInput" type="file" accept="image/*" capture="user" class="file-overlay" />
+        </label>
+
+        <button id="liveCamBtn" type="button" class="btn btn-live">🎥 بث مباشر</button>
+      </div>
+
+      <div class="stage-box">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🪞</div>
+          <div class="empty-title">ارفع صورتك أو افتح الكاميرا</div>
+          <p class="empty-desc">
+            يعرض صورتك بالفلتر العاكس (كما يراك الناس في الكاميرا الخلفية) مع الحفاظ على الخلفية كاملة، ويحاكي النتيجة الطبيعية بعد التمارين.
+          </p>
+          <button id="demoSampleBtn" type="button" class="btn-demo">🧪 تجربة بصورة توضيحية جاهزة</button>
+        </div>
+
+        <video id="liveVideo" playsinline autoplay muted class="hidden"></video>
+        <canvas id="mainCanvas"></canvas>
+
+        <div id="liveControls" class="live-bar hidden">
+          <button id="switchCamBtn" type="button" style="background:#1e293b;color:#fff;">🔄 تبديل</button>
+          <button id="snapPhotoBtn" type="button" style="background:#38bdf8;color:#070b14;">📸 التقاط الآن</button>
+          <button id="stopCamBtn" type="button" style="background:#7f1d1d;color:#fecaca;">إغلاق</button>
+        </div>
+
+        <canvas id="loupeCanvas" width="100" height="100" class="loupe hidden"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <span class="section-label">وضع العرض والمعاينة:</span>
+          <label class="checkbox-label">
+            <input id="toggleGuides" type="checkbox" checked />
+            <span>نقاط وخطوط القياس</span>
+          </label>
+        </div>
+
+        <div class="modes-grid">
+          <button data-mode="inverted" class="mode-btn active">🔄 المعكوس</button>
+          <button data-mode="original" class="mode-btn">🤳 الأصلي</button>
+          <button data-mode="rightMirror" class="mode-btn">⚖️ أيمن ×2</button>
+          <button data-mode="leftMirror" class="mode-btn">⚖️ أيسر ×2</button>
+          <button data-mode="afterSim" class="mode-btn">✨ بعد التمارين</button>
+        </div>
+
+        <div class="sim-box">
+          <div class="row-between" style="margin-bottom:0;">
+            <span style="font-size:12px;font-weight:800;color:#6ee7b7;">🪄 محاكاة طبيعية لنتيجة التمارين:</span>
+            <button id="downloadImgBtn" type="button" class="btn-save">💾 حفظ الصورة</button>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="slider-item">
+              <label><span>موازنة تناسق الجانبين</span><span id="symStrengthVal">35%</span></label>
+              <input id="symStrength" type="range" min="0" max="75" value="35" />
+            </div>
+            <div class="slider-item">
+              <label><span>رفع وامتلاء تفاحة الخد</span><span id="cheekLiftVal">30%</span></label>
+              <input id="cheekLift" type="range" min="0" max="70" value="30" />
+            </div>
+            <div class="slider-item">
+              <label><span>شد أسفل العين والجفن</span><span id="underEyeVal">40%</span></label>
+              <input id="underEye" type="range" min="0" max="80" value="40" />
+            </div>
+            <div class="slider-item">
+              <label><span>نحت وتحديد الفك</span><span id="jawToneVal">25%</span></label>
+              <input id="jawTone" type="range" min="0" max="65" value="25" />
+            </div>
+          </div>
+          <p style="font-size:11px;color:#94a3b8;margin-top:8px;">💡 اسحب النقاط الزرقاء على الصورة بإصبعك لضبطها بدقة على ملامحك.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-stack">
+      <div class="card">
+        <div class="row-between">
+          <span class="section-label">📊 تحليل التناسق والمقاييس</span>
+          <span id="symmetryStatusBadge" style="font-size:11px;color:#38bdf8;font-weight:700;">في انتظار الصورة</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-title">التناسق الحالي</div>
+            <div id="metricSymBefore" class="metric-val">--%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">بعد التمارين</div>
+            <div id="metricSymAfter" class="metric-val green">--%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">نسبة fWHR</div>
+            <div id="metricFwhr" class="metric-val">--</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">تباعد العينين ESR</div>
+            <div id="metricEsr" class="metric-val">--</div>
+          </div>
+        </div>
+
+        <div id="personalizedNote" class="note-box">
+          ارفع صورتك أو التقطها بالكاميرا لعرض تحليل التناسق بين الجانبين الأيمن والأيسر وتحديد الجانب الذي يحتاج تركيزاً أكبر في التمارين.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="section-label">🏋️ دليل تمارين اللوكسماكسين المصوّرة</span>
+        <div class="ex-tabs">
+          <button data-ex="undereye" class="ex-tab active">👁️ أسفل العين والجفن</button>
+          <button data-ex="cheeks" class="ex-tab">🍎 امتلاء ورفع الخدود</button>
+          <button data-ex="symmetry" class="ex-tab">⚖️ موازنة الجانبين</button>
+          <button data-ex="jaw" class="ex-tab">🗿 نحت الفك و Mewing</button>
+        </div>
+        <div id="exerciseContainer"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const EXERCISES = {
+      undereye: [
+        {
+          title: "1. تمرين شد الجفن السفلي (Lower Eyelid Squint)",
+          target: "تقوية العضلة الدائرية السفلية للعين وتقليل الترهل والتجويف أسفل العين",
+          reps: "3 مجموعات × 15 تكرار — يومياً",
+          steps: [
+            "ضع أطراف إصبعي البنصر برفق عند الزوايا الخارجية للعينين دون شد الجلد.",
+            "انظر للأعلى قليلاً وارفع الجفن السفلي فقط لأعلى مع إبقاء الجفن العلوي والحاجب مسترخيين.",
+            "اثبت 3 ثوانٍ مع الشعور بانقباض خفيف تحت العين ثم استرخِ."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <ellipse cx="110" cy="60" rx="68" ry="28" fill="none" stroke="#475569" stroke-width="2"/>
+            <path d="M52 60 Q110 30 168 60" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+            <path d="M52 60 Q110 86 168 60" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4 3"/>
+            <circle cx="110" cy="58" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="110" cy="58" r="5" fill="#38bdf8"/>
+            <path d="M85 94 L85 76 M110 98 L110 79 M135 94 L135 76" stroke="#10b981" stroke-width="2.5"/>
+            <circle cx="48" cy="62" r="6" fill="#f59e0b"/>
+            <circle cx="172" cy="62" r="6" fill="#f59e0b"/>
+            <text x="110" y="113" fill="#94a3b8" font-size="10" text-anchor="middle">رفع الجفن السفلي لأعلى مع تثبيت الزاويتين برفق</text>
+          </svg>`
+        },
+        {
+          title: "2. التصريف اللمفاوي لمنطقة تحت العين",
+          target: "تصريف السوائل المحتبسة والانتفاخ الصباحي وتحسين التروية الدموية",
+          reps: "دقيقتان صباحاً باستخدام مرطب خفيف",
+          steps: [
+            "ابدأ من الزاوية الداخلية أسفل العين بإصبع البنصر بضغط خفيف جداً.",
+            "مرر الإصبع بنعومة نحو الصدغين ثم انزل بجانب الأذن وصولاً إلى جانب الرقبة.",
+            "كرر الحركة 10 مرات لكل عين لتصريف السوائل المتراكمة."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <path d="M55 52 Q110 32 165 52 Q110 72 55 52 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+            <circle cx="110" cy="52" r="10" fill="#38bdf8" opacity="0.35"/>
+            <path d="M65 70 Q115 78 175 64 Q192 80 192 108" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="65" cy="70" r="5" fill="#10b981"/>
+            <text x="110" y="20" fill="#38bdf8" font-size="10" text-anchor="middle">مسار التصريف اللمفاوي من الداخل للصدغ والرقبة</text>
+          </svg>`
+        }
+      ],
+      cheeks: [
+        {
+          title: "1. تمرين رفع وامتلاء تفاحة الخد (Zygomatic Cheek Lifter)",
+          target: "تقوية عضلة الوجنة الكبرى لإعطاء امتلاء ورفع طبيعي للخدين",
+          reps: "3 مجموعات × 12 تكرار (ثبات 5 ثوانٍ)",
+          steps: [
+            "افتح فمك على شكل حرف O بيضاوي مع ثني الشفتين للداخل فوق الأسنان.",
+            "ابتسم بزوايا الفم للأعلى لدفع عضلات الخد نحو عظام الوجنة.",
+            "ضع أطراف أصابعك برفق على أعلى الخد لمقاومة الحركة بلطف ثم استرخِ."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <path d="M60 16 Q55 80 110 108 Q165 80 160 16" fill="none" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="82" cy="60" rx="17" ry="12" fill="#38bdf8" opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+            <ellipse cx="138" cy="60" rx="17" ry="12" fill="#38bdf8" opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M82 68 L82 46 M138 68 L138 46" stroke="#10b981" stroke-width="3"/>
+            <ellipse cx="110" cy="86" rx="10" ry="13" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <text x="110" y="116" fill="#94a3b8" font-size="10" text-anchor="middle">رفع عضلة الوجنة لأعلى مع تثبيت الشفاه</text>
+          </svg>`
+        }
+      ],
+      symmetry: [
+        {
+          title: "1. تمرين المضغ المتوازن والتدريب الأحادي",
+          target: "معالجة ميلان الفك أو ضعف حجم العضلة الماضغة في أحد الجانبين",
+          reps: "يومياً أثناء الوجبات + 10 دقائق على الجانب الأضعف",
+          steps: [
+            "حدد من قياس التطبيق الجانب الأقل امتلاءً.",
+            "امضغ الطعام الصلب بنسبة 70% على الجانب الأضعف و30% على الجانب القوي حتى يتساوى الحجم.",
+            "تجنب إسناد الخد على اليد أو النوم على جانب واحد باستمرار."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <line x1="110" y1="10" x2="110" y2="110" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M62 25 L68 80 L110 104 L152 80 L158 25" fill="none" stroke="#64748b" stroke-width="2"/>
+            <rect x="65" y="56" width="14" height="22" rx="5" fill="#10b981" opacity="0.4" stroke="#10b981" stroke-width="2"/>
+            <rect x="141" y="56" width="14" height="22" rx="5" fill="#f59e0b" opacity="0.3" stroke="#f59e0b" stroke-width="2"/>
+            <text x="110" y="116" fill="#94a3b8" font-size="10" text-anchor="middle">موازنة العضلة الماضغة حول خط المنتصف</text>
+          </svg>`
+        }
+      ],
+      jaw: [
+        {
+          title: "1. وضعية اللسان الصحيحة وسحب الذقن (Mewing & Chin Tucks)",
+          target: "دعم الفك العلوي وإبراز خط الفك وتقليل الذقن المزدوج",
+          reps: "وضعية اللسان طوال اليوم + 3 مجموعات × 15 سحبة ذقن",
+          steps: [
+            "ألصق كامل سطح اللسان بسقف الحلق خلف الأسنان الأمامية دون لمسها.",
+            "أغلق الشفتين برفق وتنفس من الأنف فقط.",
+            "اسحب ذقنك أفقياً للخلف لمدة 5 ثوانٍ لتقوية عضلات الرقبة العميقة."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <path d="M75 20 Q130 20 145 55 Q145 80 115 88 L115 108" fill="none" stroke="#64748b" stroke-width="2.5"/>
+            <path d="M95 58 Q122 50 138 60" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+            <path d="M158 78 L132 78" stroke="#38bdf8" stroke-width="3"/>
+            <text x="110" y="116" fill="#94a3b8" font-size="10" text-anchor="middle">إلصاق كامل اللسان بسقف الحلق + سحب الذقن</text>
+          </svg>`
+        }
+      ]
+    };
+
+    const state = {
+      img: null,
+      mode: 'inverted',
+      showGuides: true,
+      points: null,
+      draggingIdx: -1,
+      stream: null,
+      facingMode: 'user',
+      sim: { sym: 0.35, cheek: 0.30, underEye: 0.40, jaw: 0.25 }
+    };
+
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const loupeCanvas = document.getElementById('loupeCanvas');
+    const loupeCtx = loupeCanvas.getContext('2d');
+
+    function renderExercises(cat) {
+      const container = document.getElementById('exerciseContainer');
+      container.innerHTML = '';
+      (EXERCISES[cat] || []).forEach(ex => {
+        const card = document.createElement('div');
+        card.className = 'ex-card';
+        card.innerHTML = `
+          <div class="ex-header">
+            <div class="ex-title">${ex.title}</div>
+            <span class="ex-reps">${ex.reps}</span>
+          </div>
+          <div class="ex-target">🎯 الهدف: ${ex.target}</div>
+          ${ex.svg}
+          <ol class="ex-steps">
+            ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.ex-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ex-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderExercises(btn.dataset.ex);
+      });
+    });
+    renderExercises('undereye');
+
+    function initDefaultPoints() {
+      state.points = [
+        { x: 0.39, y: 0.41 },
+        { x: 0.61, y: 0.41 },
+        { x: 0.31, y: 0.52 },
+        { x: 0.69, y: 0.52 },
+        { x: 0.34, y: 0.68 },
+        { x: 0.66, y: 0.68 },
+        { x: 0.50, y: 0.78 },
+        { x: 0.50, y: 0.25 }
+      ];
+    }
+
+    async function loadImageFromSrc(src) {
+      const img = new Image();
+      img.onload = async () => {
+        stopLiveCamera();
+        state.img = img;
+        document.getElementById('emptyState').classList.add('hidden');
+        canvas.width = img.naturalWidth || 720;
+        canvas.height = img.naturalHeight || 960;
+        initDefaultPoints();
+
+        if ('FaceDetector' in window) {
+          try {
+            const tmp = document.createElement('canvas');
+            tmp.width = canvas.width; tmp.height = canvas.height;
+            const tctx = tmp.getContext('2d');
+            tctx.translate(tmp.width, 0); tctx.scale(-1, 1);
+            tctx.drawImage(img, 0, 0);
+            const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
+            const faces = await detector.detect(tmp);
+            if (faces && faces.length > 0) {
+              const box = faces[0].boundingBox;
+              const cx = (box.x + box.width * 0.5) / canvas.width;
+              const top = box.y / canvas.height, fw = box.width / canvas.width, fh = box.height / canvas.height;
+              state.points = [
+                { x: cx - fw * 0.20, y: top + fh * 0.36 },
+                { x: cx + fw * 0.20, y: top + fh * 0.36 },
+                { x: cx - fw * 0.34, y: top + fh * 0.55 },
+                { x: cx + fw * 0.34, y: top + fh * 0.55 },
+                { x: cx - fw * 0.30, y: top + fh * 0.78 },
+                { x: cx + fw * 0.30, y: top + fh * 0.78 },
+                { x: cx, y: top + fh * 0.96 },
+                { x: cx, y: top + fh * 0.08 }
+              ];
+            }
+          } catch (e) {}
+        }
+
+        updateMetrics();
+        renderCanvas();
+      };
+      img.src = src;
+    }
+
+    document.getElementById('galleryInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => loadImageFromSrc(ev.target.result);
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    document.getElementById('cameraCaptureInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => loadImageFromSrc(ev.target.result);
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    document.getElementById('demoSampleBtn').addEventListener('click', () => {
+      const c = document.createElement('canvas');
+      c.width = 600; c.height = 800;
+      const g = c.getContext('2d');
+      g.fillStyle = '#1e293b'; g.fillRect(0, 0, 600, 800);
+      g.fillStyle = '#334155'; g.beginPath(); g.ellipse(300, 760, 210, 140, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#d4a387'; g.fillRect(255, 530, 90, 120);
+      g.fillStyle = '#e2b49a';
+      g.beginPath();
+      g.moveTo(300, 190);
+      g.bezierCurveTo(420, 190, 430, 380, 405, 500);
+      g.quadraticCurveTo(360, 595, 300, 610);
+      g.quadraticCurveTo(235, 590, 198, 495);
+      g.bezierCurveTo(175, 380, 185, 190, 300, 190);
+      g.fill();
+      g.fillStyle = '#1e1b18'; g.beginPath(); g.ellipse(300, 215, 122, 65, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#fff';
+      g.beginPath(); g.ellipse(242, 345, 22, 11, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(358, 349, 22, 11, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#292524';
+      g.beginPath(); g.arc(242, 345, 8, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(358, 349, 8, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#1c1917'; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(214, 322); g.quadraticCurveTo(242, 312, 270, 322); g.stroke();
+      g.beginPath(); g.moveTo(330, 326); g.quadraticCurveTo(358, 316, 386, 326); g.stroke();
+      g.strokeStyle = '#b88468'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(300, 350); g.lineTo(294, 445); g.quadraticCurveTo(300, 453, 309, 445); g.stroke();
+      g.fillStyle = '#c07a6b'; g.beginPath(); g.ellipse(300, 512, 34, 11, 0, 0, Math.PI * 2); g.fill();
+      loadImageFromSrc(c.toDataURL('image/png'));
+    });
+
+    async function startLiveCamera() {
+      try {
+        if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+        state.stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: state.facingMode, width: { ideal: 1280 }, height: { ideal: 1600 } },
+          audio: false
+        });
+        const video = document.getElementById('liveVideo');
+        video.srcObject = state.stream;
+        video.style.transform = state.facingMode === 'user' ? 'scaleX(-1)' : 'none';
+        video.classList.remove('hidden');
+        document.getElementById('emptyState').classList.add('hidden');
+        document.getElementById('liveControls').classList.remove('hidden');
+      } catch (err) {
+        alert('استخدم زر "📸 كاميرا الهاتف" أو "🖼️ رفع صورة" لفتح الكاميرا أو الاستوديو مباشرة.');
+      }
+    }
+
+    function stopLiveCamera() {
+      if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+        state.stream = null;
+      }
+      document.getElementById('liveVideo').classList.add('hidden');
+      document.getElementById('liveControls').classList.add('hidden');
+    }
+
+    document.getElementById('liveCamBtn').addEventListener('click', startLiveCamera);
+    document.getElementById('stopCamBtn').addEventListener('click', stopLiveCamera);
+    document.getElementById('switchCamBtn').addEventListener('click', () => {
+      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+      startLiveCamera();
+    });
+    document.getElementById('snapPhotoBtn').addEventListener('click', () => {
+      const video = document.getElementById('liveVideo');
+      const snap = document.createElement('canvas');
+      snap.width = video.videoWidth || 720;
+      snap.height = video.videoHeight || 960;
+      snap.getContext('2d').drawImage(video, 0, 0, snap.width, snap.height);
+      loadImageFromSrc(snap.toDataURL('image/png'));
+    });
+
+    function renderCanvas() {
+      if (!state.img) return;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const base = document.createElement('canvas');
+      base.width = w; base.height = h;
+      const bctx = base.getContext('2d');
+      if (state.mode === 'original') {
+        bctx.drawImage(state.img, 0, 0, w, h);
+      } else {
+        bctx.translate(w, 0);
+        bctx.scale(-1, 1);
+        bctx.drawImage(state.img, 0, 0, w, h);
+      }
+
+      if (state.mode === 'rightMirror') {
+        const mid = Math.floor(w * (state.points ? state.points[6].x : 0.5));
+        ctx.drawImage(base, 0, 0, mid, h, 0, 0, mid, h);
+        ctx.save(); ctx.translate(mid * 2, 0); ctx.scale(-1, 1);
+        ctx.drawImage(base, 0, 0, mid, h, 0, 0, mid, h);
+        ctx.restore();
+      } else if (state.mode === 'leftMirror') {
+        const mid = Math.floor(w * (state.points ? state.points[6].x : 0.5));
+        const rw = w - mid;
+        ctx.drawImage(base, mid, 0, rw, h, mid, 0, rw, h);
+        ctx.save(); ctx.translate(mid * 2, 0); ctx.scale(-1, 1);
+        ctx.drawImage(base, mid, 0, rw, h, mid, 0, rw, h);
+        ctx.restore();
+      } else if (state.mode === 'afterSim' && state.points) {
+        renderNaturalSimulation(base, ctx, w, h);
+      } else {
+        ctx.drawImage(base, 0, 0);
+      }
+
+      if (state.showGuides && state.points && state.mode !== 'original') {
+        drawGuides(w, h);
+      }
+    }
+
+    function renderNaturalSimulation(base, targetCtx, w, h) {
+      targetCtx.drawImage(base, 0, 0);
+      const p = state.points;
+      const midX = ((p[0].x + p[1].x) * 0.5) * w;
+      const faceW = Math.abs(p[3].x - p[2].x) * w;
+      const faceH = Math.abs(p[6].y - p[7].y) * h;
+
+      if (state.sim.sym > 0.01) {
+        const symCanvas = document.createElement('canvas');
+        symCanvas.width = w; symCanvas.height = h;
+        const sctx = symCanvas.getContext('2d');
+        sctx.save(); sctx.translate(midX * 2, 0); sctx.scale(-1, 1);
+        sctx.drawImage(base, 0, 0); sctx.restore();
+
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.ellipse(midX, (p[2].y + p[6].y) * 0.48 * h, faceW * 0.52, faceH * 0.55, 0, 0, Math.PI * 2);
+        targetCtx.clip();
+        targetCtx.globalAlpha = state.sim.sym * 0.42;
+        targetCtx.drawImage(symCanvas, 0, 0);
+        targetCtx.restore();
+      }
+
+      if (state.sim.underEye > 0.01) {
+        [p[0], p[1]].forEach(eye => {
+          const ex = eye.x * w, ey = eye.y * h + faceH * 0.055;
+          const rx = faceW * 0.14, ry = faceH * 0.045;
+          const grad = targetCtx.createRadialGradient(ex, ey, rx * 0.1, ex, ey, rx);
+          grad.addColorStop(0, `rgba(255, 238, 224, ${state.sim.underEye * 0.22})`);
+          grad.addColorStop(1, 'rgba(255, 238, 224, 0)');
+          targetCtx.save();
+          targetCtx.globalCompositeOperation = 'screen';
+          targetCtx.fillStyle = grad;
+          targetCtx.beginPath(); targetCtx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); targetCtx.fill();
+          targetCtx.restore();
+        });
+      }
+
+      if (state.sim.cheek > 0.01) {
+        [p[2], p[3]].forEach((cheek, idx) => {
+          const cx = cheek.x * w + (idx === 0 ? faceW * 0.06 : -faceW * 0.06);
+          const cy = cheek.y * h - faceH * 0.03;
+          const r = faceW * 0.15;
+          targetCtx.save();
+          targetCtx.beginPath(); targetCtx.arc(cx, cy, r, 0, Math.PI * 2); targetCtx.clip();
+          targetCtx.globalAlpha = state.sim.cheek * 0.45;
+          targetCtx.drawImage(base, 0, -faceH * 0.012 * state.sim.cheek);
+          targetCtx.restore();
+        });
+      }
+
+      if (state.sim.jaw > 0.01) {
+        targetCtx.save();
+        targetCtx.strokeStyle = `rgba(30, 20, 15, ${state.sim.jaw * 0.22})`;
+        targetCtx.lineWidth = Math.max(4, faceW * 0.035);
+        targetCtx.lineCap = 'round';
+        targetCtx.filter = 'blur(6px)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(p[4].x * w, p[4].y * h);
+        targetCtx.quadraticCurveTo(p[6].x * w, p[6].y * h + faceH * 0.02, p[5].x * w, p[5].y * h);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+    }
+
+    function drawGuides(w, h) {
+      const p = state.points;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(p[7].x * w, p[7].y * h - 15);
+      ctx.lineTo(p[6].x * w, p[6].y * h + 15);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+      ctx.beginPath();
+      ctx.moveTo(p[2].x * w, p[2].y * h); ctx.lineTo(p[3].x * w, p[3].y * h);
+      ctx.moveTo(p[4].x * w, p[4].y * h); ctx.lineTo(p[5].x * w, p[5].y * h);
+      ctx.stroke();
+
+      p.forEach((pt, idx) => {
+        ctx.beginPath();
+        ctx.arc(pt.x * w, pt.y * h, Math.max(6, w * 0.012), 0, Math.PI * 2);
+        ctx.fillStyle = idx === state.draggingIdx ? '#f59e0b' : '#38bdf8';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#070b14';
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function updateMetrics() {
+      if (!state.points) return;
+      const p = state.points;
+      const midX = (p[7].x + p[6].x) * 0.5;
+      const rCheek = Math.abs(midX - p[2].x), lCheek = Math.abs(p[3].x - midX);
+      const cheekSym = 1 - Math.abs(rCheek - lCheek) / Math.max(rCheek, lCheek, 0.01);
+      const rJaw = Math.abs(midX - p[4].x), lJaw = Math.abs(p[5].x - midX);
+      const jawSym = 1 - Math.abs(rJaw - lJaw) / Math.max(rJaw, lJaw, 0.01);
+      const eyeSym = Math.max(0.7, 1 - Math.abs(p[0].y - p[1].y) * 4);
+
+      const rawSym = Math.min(99.2, Math.max(74, (cheekSym * 0.4 + jawSym * 0.4 + eyeSym * 0.2) * 100));
+      const afterSym = Math.min(99.5, rawSym + (100 - rawSym) * (0.35 + state.sim.sym * 0.5));
+      const bizygomatic = Math.hypot(p[3].x - p[2].x, p[3].y - p[2].y);
+      const upperFaceH = Math.max(0.05, ((p[2].y + p[3].y) * 0.5) - ((p[0].y + p[1].y) * 0.5) + 0.16);
+
+      document.getElementById('metricSymBefore').textContent = rawSym.toFixed(1) + '%';
+      document.getElementById('metricSymAfter').textContent = afterSym.toFixed(1) + '%';
+      document.getElementById('metricFwhr').textContent = (bizygomatic / upperFaceH).toFixed(2);
+      document.getElementById('metricEsr').textContent = (Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) / Math.max(bizygomatic, 0.05)).toFixed(3);
+      document.getElementById('symmetryStatusBadge').textContent = rawSym >= 92 ? 'تناسق مرتفع' : 'قابل للتحسين';
+
+      const weakerSide = (rCheek + rJaw) < (lCheek + lJaw) ? 'الجانب الأيمن (يسار الصورة)' : 'الجانب الأيسر (يمين الصورة)';
+      document.getElementById('personalizedNote').innerHTML = `
+        <strong>📌 التوصية المخصصة لوجهك:</strong> يظهر القياس أن <strong>${weakerSide}</strong> أقل امتلاءً بدرجة طفيفة. ركّز على تمرين <strong>رفع تفاحة الخد</strong> و<strong>المضغ المتوازن (70%)</strong> على هذا الجانب.
+      `;
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+      const renderW = canvas.width * scale, renderH = canvas.height * scale;
+      const offsetX = (rect.width - renderW) * 0.5, offsetY = (rect.height - renderH) * 0.5;
+      return {
+        x: Math.min(1, Math.max(0, (clientX - rect.left - offsetX) / renderW)),
+        y: Math.min(1, Math.max(0, (clientY - rect.top - offsetY) / renderH))
+      };
+    }
+
+    function onPointerDown(e) {
+      if (!state.points || !state.showGuides) return;
+      const pos = getPointerPos(e);
+      let bestIdx = -1, bestDist = 0.06;
+      state.points.forEach((pt, idx) => {
+        const d = Math.hypot(pt.x - pos.x, pt.y - pos.y);
+        if (d < bestDist) { bestDist = d; bestIdx = idx; }
+      });
+      if (bestIdx !== -1) {
+        state.draggingIdx = bestIdx;
+        loupeCanvas.classList.remove('hidden');
+        e.preventDefault();
+      }
+    }
+
+    function onPointerMove(e) {
+      if (state.draggingIdx === -1) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      state.points[state.draggingIdx] = pos;
+      updateMetrics();
+      renderCanvas();
+
+      const lx = pos.x * canvas.width, ly = pos.y * canvas.height;
+      loupeCtx.clearRect(0, 0, 100, 100);
+      loupeCtx.drawImage(canvas, lx - 35, ly - 35, 70, 70, 0, 0, 100, 100);
+      loupeCtx.strokeStyle = '#38bdf8';
+      loupeCtx.beginPath();
+      loupeCtx.moveTo(50, 0); loupeCtx.lineTo(50, 100);
+      loupeCtx.moveTo(0, 50); loupeCtx.lineTo(100, 50);
+      loupeCtx.stroke();
+    }
+
+    function onPointerUp() {
+      if (state.draggingIdx !== -1) {
+        state.draggingIdx = -1;
+        loupeCanvas.classList.add('hidden');
+        renderCanvas();
+      }
+    }
+
+    canvas.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('mousemove', onPointerMove);
+    window.addEventListener('mouseup', onPointerUp);
+    canvas.addEventListener('touchstart', onPointerDown, { passive: false });
+    window.addEventListener('touchmove', onPointerMove, { passive: false });
+    window.addEventListener('touchend', onPointerUp);
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        renderCanvas();
+      });
+    });
+
+    document.getElementById('toggleGuides').addEventListener('change', (e) => {
+      state.showGuides = e.target.checked;
+      renderCanvas();
+    });
+
+    [
+      ['symStrength', 'symStrengthVal', 'sym'],
+      ['cheekLift', 'cheekLiftVal', 'cheek'],
+      ['underEye', 'underEyeVal', 'underEye'],
+      ['jawTone', 'jawToneVal', 'jaw']
+    ].forEach(([id, labelId, key]) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        document.getElementById(labelId).textContent = val + '%';
+        state.sim[key] = val / 100;
+        if (state.mode !== 'afterSim') {
+          document.querySelector('[data-mode="afterSim"]').click();
+        } else {
+          updateMetrics();
+          renderCanvas();
+        }
+      });
+    });
+
+    document.getElementById('downloadImgBtn').addEventListener('click', () => {
+      if (!state.img) return alert('ارفع صورة أولاً لحفظها.');
+      const prevGuides = state.showGuides;
+      state.showGuides = false;
+      renderCanvas();
+      const link = document.createElement('a');
+      link.download = `FaceAudit_${state.mode}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      state.showGuides = prevGuides;
+      renderCanvas();
+    });
+  </script>
+</body>
+</html>
