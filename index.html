@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FaceAudit & Looksmaxing Pro — التحليل التشريحي الشامل</title>
+  <title>FaceAudit & Looksmaxing Pro — النسخة المتكاملة</title>
   <style>
     :root {
       --bg-main: #070b14;
@@ -30,21 +30,22 @@
       background: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 40px;
-      line-height: 1.5;
+      padding-bottom: 48px;
+      line-height: 1.55;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
+      backdrop-filter: blur(8px);
     }
 
     .header-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -54,16 +55,16 @@
 
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #0ea5e9, #4f46e5);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
+      font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
     }
     .brand-title { font-size: 16px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: var(--primary); }
 
     .badge-ready {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.35); white-space: nowrap;
     }
@@ -73,11 +74,11 @@
     }
 
     .container {
-      max-width: 1240px; margin: 20px auto 0; padding: 0 14px;
+      max-width: 1260px; margin: 20px auto 0; padding: 0 14px;
       display: grid; grid-template-columns: 1fr; gap: 20px;
     }
     @media (min-width: 980px) {
-      .container { grid-template-columns: 1fr 1fr; align-items: start; }
+      .container { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
     }
 
     .col-stack { display: flex; flex-direction: column; gap: 16px; }
@@ -102,7 +103,7 @@
     .file-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
     .stage-box {
-      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 550px;
+      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 560px;
       background: #050810; border-radius: 16px; border: 1px solid var(--border);
       overflow: hidden; touch-action: none;
     }
@@ -120,7 +121,7 @@
       justify-content: center; font-size: 28px; margin-bottom: 12px;
     }
     .empty-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .empty-desc { font-size: 12px; color: var(--text-muted); max-width: 310px; margin-bottom: 16px; }
+    .empty-desc { font-size: 12px; color: var(--text-muted); max-width: 315px; margin-bottom: 16px; }
     .btn-demo {
       padding: 9px 16px; border-radius: 10px; background: var(--bg-panel);
       border: 1px solid var(--primary); color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer;
@@ -142,6 +143,14 @@
       border: 1px solid var(--amber); color: #fcd34d; font-size: 11px; font-weight: 700;
       padding: 4px 10px; border-radius: 8px; pointer-events: none;
     }
+    .split-badge {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 25;
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .split-pill {
+      background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: #f8fafc;
+    }
     .hidden { display: none !important; }
 
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -155,27 +164,56 @@
     .legend-item { display: flex; align-items: center; gap: 4px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 14px; }
-    @media (min-width: 560px) { .modes-grid { grid-template-columns: repeat(5, 1fr); } }
+    .modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .modes-grid { grid-template-columns: repeat(6, 1fr); } }
 
     .mode-btn {
-      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 9px 5px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg-panel); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
     }
     .mode-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; }
 
     .sim-box { background: #0a101d; border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    .gen-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .btn-generate {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid #34d399;
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff;
+      font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+    .preset-group { display: flex; gap: 5px; }
+    .preset-btn {
+      padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: #cbd5e1; font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+
+    .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
     @media (min-width: 520px) { .sliders-grid { grid-template-columns: 1fr 1fr; } }
     .slider-item label { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
     .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); }
 
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn-save {
-      padding: 5px 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.15);
+      flex: 1; padding: 8px 10px; border-radius: 9px; background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.4); color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    /* Comprehensive Anatomical Analysis Grid */
+    /* Before/After Comparison Card */
+    .compare-preview-card {
+      background: #0a101d; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 14px;
+      padding: 12px; margin-top: 12px;
+    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .compare-slot { text-align: center; }
+    .compare-slot img {
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px;
+      border: 1px solid var(--border); background: #050810;
+    }
+    .compare-cap { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+
+    /* Comprehensive Anatomical Analysis */
     .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
     @media (min-width: 540px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
     .metric-card { background: #0a101d; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
@@ -203,6 +241,7 @@
       border-radius: 12px; padding: 12px; font-size: 12px; color: #e2e8f0; margin-top: 12px;
     }
 
+    /* Exercises & Daily Schedule */
     .ex-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
     .ex-tab {
       padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
@@ -228,7 +267,7 @@
         <div class="brand-logo">FA</div>
         <div>
           <div class="brand-title">FaceAudit & Looksmaxing Pro</div>
-          <div class="brand-sub">التحليل التشريحي الشامل (الحواجب • تجويف العين • حجم الخدود • الفك)</div>
+          <div class="brand-sub">التحليل التشريحي الشامل + توليد صورة ما بعد التمارين بدقة</div>
         </div>
       </div>
       <span id="engineBadge" class="badge-ready">جاري تحميل المحرك...</span>
@@ -236,7 +275,7 @@
   </header>
 
   <main class="container">
-    <!-- Left Column: Visual Stage & Controls -->
+    <!-- Left Column: Stage, Modes & Image Generator -->
     <div class="col-stack">
       <div class="action-grid">
         <label class="btn btn-primary">
@@ -257,7 +296,7 @@
           <div class="empty-icon">🪞</div>
           <div class="empty-title">ارفع صورتك أو افتح الكاميرا</div>
           <p class="empty-desc">
-            يحدد التطبيق مناطق الوجه التشريحية بالكامل (قوس الحاجب، تجويف أسفل العين، حجم وامتلاء تفاحة الخد، زوايا الفك، والذقن) ويعرض صورتك بالفلتر العاكس الحقيقي.
+            يحلل التطبيق 478 نقطة تشريحية (الحواجب، تجويف أسفل العين، حجم الخدود، الفك) ويوّلد صورة تحاكي شكل وجهك بعد الالتزام بالتمارين مع مقارنة قبل وبعد.
           </p>
           <button id="demoSampleBtn" type="button" class="btn-demo">🧪 تجربة بصورة توضيحية جاهزة</button>
         </div>
@@ -273,11 +312,16 @@
 
         <div id="dragTag" class="drag-tag hidden">نقطة القياس</div>
         <canvas id="loupeCanvas" width="104" height="104" class="loupe hidden"></canvas>
+
+        <div id="splitOverlay" class="split-badge hidden">
+          <span class="split-pill">✨ بعد التمارين</span>
+          <span class="split-pill">🔄 قبل التمارين</span>
+        </div>
       </div>
 
       <div class="card">
         <div class="row-between">
-          <span class="section-label">خريطة المناطق التشريحية والمعاينة:</span>
+          <span class="section-label">خريطة المناطق التشريحية وأوضاع العرض:</span>
           <label class="checkbox-label">
             <input id="toggleGuides" type="checkbox" checked />
             <span>إظهار المناطق والنقاط</span>
@@ -294,41 +338,68 @@
         <div class="modes-grid">
           <button data-mode="inverted" class="mode-btn active">🔄 المعكوس</button>
           <button data-mode="original" class="mode-btn">🤳 الأصلي</button>
+          <button data-mode="afterSim" class="mode-btn">✨ بعد التمارين</button>
+          <button data-mode="splitCompare" class="mode-btn">🌓 قبل / بعد</button>
           <button data-mode="rightMirror" class="mode-btn">⚖️ أيمن ×2</button>
           <button data-mode="leftMirror" class="mode-btn">⚖️ أيسر ×2</button>
-          <button data-mode="afterSim" class="mode-btn">✨ بعد التمارين</button>
         </div>
 
+        <!-- Post-Exercise Image Generator Box -->
         <div class="sim-box">
-          <div class="row-between" style="margin-bottom:0;">
-            <span style="font-size:12px;font-weight:800;color:#6ee7b7;">🪄 محاكاة طبيعية لنتيجة التمارين:</span>
-            <button id="downloadImgBtn" type="button" class="btn-save">💾 حفظ الصورة</button>
+          <div class="gen-bar">
+            <button id="generateAfterBtn" type="button" class="btn-generate">✨ توليد صورة ما بعد التمارين الآن</button>
+            <div class="preset-group">
+              <button type="button" class="preset-btn" data-preset="natural">طبيعي (4 أسابيع)</button>
+              <button type="button" class="preset-btn" data-preset="strong">متقدم (12 أسبوع)</button>
+            </div>
           </div>
 
           <div class="sliders-grid">
             <div class="slider-item">
-              <label><span>موازنة تناسق الجانبين</span><span id="symStrengthVal">35%</span></label>
-              <input id="symStrength" type="range" min="0" max="75" value="35" />
+              <label><span>موازنة تناسق الجانبين</span><span id="symStrengthVal">40%</span></label>
+              <input id="symStrength" type="range" min="0" max="80" value="40" />
             </div>
             <div class="slider-item">
-              <label><span>زيادة امتلاء ورفع الخدود</span><span id="cheekLiftVal">35%</span></label>
-              <input id="cheekLift" type="range" min="0" max="75" value="35" />
+              <label><span>زيادة امتلاء ورفع الخدود</span><span id="cheekLiftVal">42%</span></label>
+              <input id="cheekLift" type="range" min="0" max="80" value="42" />
             </div>
             <div class="slider-item">
-              <label><span>ملء تجويف أسفل العين</span><span id="underEyeVal">45%</span></label>
-              <input id="underEye" type="range" min="0" max="80" value="45" />
+              <label><span>ملء تجويف أسفل العين</span><span id="underEyeVal">48%</span></label>
+              <input id="underEye" type="range" min="0" max="85" value="48" />
             </div>
             <div class="slider-item">
-              <label><span>تحديد الفك ورفع الحاجب</span><span id="jawToneVal">30%</span></label>
-              <input id="jawTone" type="range" min="0" max="70" value="30" />
+              <label><span>نحت الفك ورفع الحاجب</span><span id="jawToneVal">35%</span></label>
+              <input id="jawTone" type="range" min="0" max="75" value="35" />
             </div>
           </div>
-          <p style="font-size:11px;color:#94a3b8;margin-top:8px;">💡 يتم تحديد جميع المناطق تلقائياً، ويمكنك سحب أي نقطة بإصبعك لتعديلها بدقة.</p>
+
+          <div class="export-row">
+            <button id="downloadImgBtn" type="button" class="btn-save">💾 حفظ الصورة الحالية</button>
+            <button id="downloadSideBySideBtn" type="button" class="btn-save" style="border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.12);">🖼️ حفظ بطاقة (قبل وبعد)</button>
+          </div>
+        </div>
+
+        <!-- Generated Before & After Gallery Preview -->
+        <div id="generatedCompareCard" class="compare-preview-card hidden">
+          <div class="row-between" style="margin-bottom:4px;">
+            <span style="font-size:12px;font-weight:800;color:#6ee7b7;">📸 نتيجة توليد صورة ما بعد التمارين (بدون خطوط):</span>
+            <span style="font-size:10px;color:#94a3b8;">مقارنة مباشرة</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-slot">
+              <img id="beforeImgPreview" alt="قبل التمارين" />
+              <div class="compare-cap">قبل التمارين (الفلتر العاكس)</div>
+            </div>
+            <div class="compare-slot">
+              <img id="afterImgPreview" alt="بعد التمارين" />
+              <div class="compare-cap" style="color:#6ee7b7;">بعد التمارين (النتيجة المتوقعة)</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Full-Face Diagnostic Report & Exercises -->
+    <!-- Right Column: Full Anatomical Report & Exercises -->
     <div class="col-stack">
       <div class="card">
         <div class="row-between">
@@ -338,7 +409,7 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-title">التناسق العام</div>
+            <div class="metric-title">التناسق الحالي</div>
             <div id="metricSymBefore" class="metric-val">--%</div>
           </div>
           <div class="metric-card">
@@ -355,7 +426,6 @@
           </div>
         </div>
 
-        <!-- Detailed Anatomical Zones Breakdown -->
         <div id="zonesBreakdown" class="zone-list">
           <div class="zone-item">
             <div class="zone-top">
@@ -383,10 +453,10 @@
 
           <div class="zone-item">
             <div class="zone-top">
-              <span class="zone-name">4. خط الفك والثلث السفلي والأنف (Jawline & Lower Third)</span>
+              <span class="zone-name">4. خط الفك والثلث السفلي (Jawline & Gonial Angles)</span>
               <span id="zoneJawBadge" class="zone-score">--</span>
             </div>
-            <div id="zoneJawDesc" class="zone-desc">يحلل تساوي زوايا الفك (Gonial Angles)، استقامة الأنف والذقن، وتناسق الأثلاث الثلاثة للوجه.</div>
+            <div id="zoneJawDesc" class="zone-desc">يحلل تساوي زوايا الفك، استقامة الأنف والذقن، وتناسق الأثلاث الثلاثة للوجه.</div>
           </div>
         </div>
 
@@ -395,14 +465,14 @@
         </div>
       </div>
 
-      <!-- Illustrated Looksmaxing Exercises -->
       <div class="card">
-        <span class="section-label">🏋️ دليل تمارين اللوكسماكسين المصوّرة</span>
+        <span class="section-label">🏋️ دليل تمارين اللوكسماكسين المصوّرة والجدول اليومي</span>
         <div class="ex-tabs">
           <button data-ex="undereye" class="ex-tab active">👁️ أسفل العين والتجويف</button>
           <button data-ex="cheeks" class="ex-tab">🍎 حجم ورفع الخدود</button>
           <button data-ex="brow" class="ex-tab">🤨 الحواجب ومنطقة العين</button>
           <button data-ex="jaw" class="ex-tab">🗿 الفك وتوازن الجانبين</button>
+          <button data-ex="schedule" class="ex-tab">📅 الجدول اليومي</button>
         </div>
         <div id="exerciseContainer"></div>
       </div>
@@ -527,10 +597,32 @@
             <text x="110" y="116" fill="#94a3b8" font-size="10" text-anchor="middle">إلصاق كامل اللسان بسقف الحلق + سحب الذقن</text>
           </svg>`
         }
+      ],
+      schedule: [
+        {
+          title: "📅 الروتين اليومي المتكامل (12 دقيقة صباحاً ومساءً)",
+          target: "تحقيق أقصى استجابة عضلية وتصريف لمفاوي خلال 4 إلى 8 أسابيع",
+          reps: "6 أيام في الأسبوع + يوم راحة للاستشفاء العضلي",
+          steps: [
+            "الصباح (4 دقائق): التصريف اللمفاوي لمنطقة تحت العين والخدين لتقليل الانتفاخ الصباحي.",
+            "الظهر / الوجبات: المضغ المتوازن بنسبة 70% على الجانب الأقل امتلاءً + الحفاظ على وضعية اللسان (Mewing).",
+            "المساء (8 دقائق): 3 مجموعات شد الجفن السفلي + 3 مجموعات رفع تفاحة الخد + موازنة الحاجبين + سحب الذقن."
+          ],
+          svg: `<svg viewBox="0 0 220 120" class="ex-svg">
+            <rect x="18" y="25" width="54" height="70" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="45" y="48" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">صباحاً</text>
+            <text x="45" y="68" fill="#cbd5e1" font-size="9" text-anchor="middle">تصريف لمفاوي</text>
+            <rect x="83" y="25" width="54" height="70" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="110" y="48" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">الوجبات</text>
+            <text x="110" y="68" fill="#cbd5e1" font-size="9" text-anchor="middle">مضغ 70% + لسان</text>
+            <rect x="148" y="25" width="54" height="70" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="175" y="48" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">مساءً</text>
+            <text x="175" y="68" fill="#cbd5e1" font-size="9" text-anchor="middle">تمارين المقاومة</text>
+          </svg>`
+        }
       ]
     };
 
-    // 12 Anatomical Control Points
     const POINT_NAMES = [
       "العين اليمنى", "العين اليسرى",
       "الخد الأيمن (الوجنة)", "الخد الأيسر (الوجنة)",
@@ -550,7 +642,7 @@
       draggingIdx: -1,
       stream: null,
       facingMode: 'user',
-      sim: { sym: 0.35, cheek: 0.35, underEye: 0.45, jaw: 0.30 },
+      sim: { sym: 0.40, cheek: 0.42, underEye: 0.48, jaw: 0.35 },
       baseCanvas: null
     };
 
@@ -560,6 +652,7 @@
     const loupeCtx = loupeCanvas.getContext('2d');
     const engineBadge = document.getElementById('engineBadge');
     const dragTag = document.getElementById('dragTag');
+    const splitOverlay = document.getElementById('splitOverlay');
 
     async function initMediaPipe() {
       try {
@@ -615,18 +708,12 @@
 
     function initDefaultPoints() {
       state.points = [
-        { x: 0.39, y: 0.41 }, // 0: Right eye
-        { x: 0.61, y: 0.41 }, // 1: Left eye
-        { x: 0.31, y: 0.52 }, // 2: Right cheek
-        { x: 0.69, y: 0.52 }, // 3: Left cheek
-        { x: 0.34, y: 0.68 }, // 4: Right jaw
-        { x: 0.66, y: 0.68 }, // 5: Left jaw
-        { x: 0.50, y: 0.78 }, // 6: Chin
-        { x: 0.50, y: 0.25 }, // 7: Forehead
-        { x: 0.38, y: 0.35 }, // 8: Right brow arch
-        { x: 0.62, y: 0.35 }, // 9: Left brow arch
-        { x: 0.39, y: 0.45 }, // 10: Right under-eye hollow
-        { x: 0.61, y: 0.45 }  // 11: Left under-eye hollow
+        { x: 0.39, y: 0.41 }, { x: 0.61, y: 0.41 },
+        { x: 0.31, y: 0.52 }, { x: 0.69, y: 0.52 },
+        { x: 0.34, y: 0.68 }, { x: 0.66, y: 0.68 },
+        { x: 0.50, y: 0.78 }, { x: 0.50, y: 0.25 },
+        { x: 0.38, y: 0.35 }, { x: 0.62, y: 0.35 },
+        { x: 0.39, y: 0.45 }, { x: 0.61, y: 0.45 }
       ];
     }
 
@@ -798,10 +885,127 @@
       loadImageFromSrc(snap.toDataURL('image/png'));
     });
 
+    // Enhanced Natural Simulation Engine (Cheeks Plumping, Under-Eye Filling, Symmetry, Brow Lift, Jawline)
+    function buildSimulatedCanvas(w, h) {
+      const base = document.createElement('canvas');
+      base.width = w; base.height = h;
+      const bctx = base.getContext('2d');
+      bctx.translate(w, 0);
+      bctx.scale(-1, 1);
+      bctx.drawImage(state.img, 0, 0, w, h);
+
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const targetCtx = out.getContext('2d');
+      targetCtx.drawImage(base, 0, 0);
+
+      if (!state.points) return out;
+      const p = state.points;
+      const midX = ((p[7].x + p[6].x) * 0.5) * w;
+      const faceW = Math.abs(p[3].x - p[2].x) * w;
+      const faceH = Math.abs(p[6].y - p[7].y) * h;
+
+      // 1. Bilateral Symmetry Harmonization (blending mirrored face gently inside face oval)
+      if (state.sim.sym > 0.01) {
+        const symCanvas = document.createElement('canvas');
+        symCanvas.width = w; symCanvas.height = h;
+        const sctx = symCanvas.getContext('2d');
+        sctx.save();
+        sctx.translate(midX * 2, 0);
+        sctx.scale(-1, 1);
+        sctx.drawImage(base, 0, 0);
+        sctx.restore();
+
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.ellipse(midX, (p[2].y + p[6].y) * 0.48 * h, faceW * 0.54, faceH * 0.56, 0, 0, Math.PI * 2);
+        targetCtx.clip();
+        targetCtx.globalAlpha = state.sim.sym * 0.44;
+        targetCtx.drawImage(symCanvas, 0, 0);
+        targetCtx.restore();
+      }
+
+      // 2. Infraorbital Hollowness Filling & Brightening (soft warm skin-tone luminance & smoothing)
+      if (state.sim.underEye > 0.01) {
+        [p[10], p[11]].forEach(hollow => {
+          const ex = hollow.x * w, ey = hollow.y * h;
+          const rx = faceW * 0.145, ry = faceH * 0.048;
+
+          // Subtle upward lift of lower lid tissue
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2);
+          targetCtx.clip();
+          targetCtx.globalAlpha = state.sim.underEye * 0.5;
+          targetCtx.drawImage(out, 0, -faceH * 0.008 * state.sim.underEye);
+
+          // Soft warm highlight to reduce tear-trough shadow
+          const grad = targetCtx.createRadialGradient(ex, ey, rx * 0.1, ex, ey, rx);
+          grad.addColorStop(0, `rgba(255, 242, 230, ${state.sim.underEye * 0.28})`);
+          grad.addColorStop(1, 'rgba(255, 242, 230, 0)');
+          targetCtx.globalCompositeOperation = 'screen';
+          targetCtx.fillStyle = grad;
+          targetCtx.fillRect(ex - rx, ey - ry, rx * 2, ry * 2);
+          targetCtx.restore();
+        });
+      }
+
+      // 3. Malar & Cheek Volumizing + Lift (radial expansion + upward shift for fuller cheeks)
+      if (state.sim.cheek > 0.01) {
+        [p[2], p[3]].forEach((cheek, idx) => {
+          const cx = cheek.x * w + (idx === 0 ? faceW * 0.09 : -faceW * 0.09);
+          const cy = cheek.y * h - faceH * 0.015;
+          const r = faceW * 0.18;
+          const scaleFactor = 1 + state.sim.cheek * 0.085;
+
+          targetCtx.save();
+          targetCtx.beginPath();
+          targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          targetCtx.clip();
+          targetCtx.globalAlpha = state.sim.cheek * 0.58;
+          targetCtx.translate(cx, cy - faceH * 0.01 * state.sim.cheek);
+          targetCtx.scale(scaleFactor, scaleFactor);
+          targetCtx.translate(-cx, -cy);
+          targetCtx.drawImage(out, 0, 0);
+          targetCtx.restore();
+        });
+      }
+
+      // 4. Jawline Definition & Brow Balance Lift
+      if (state.sim.jaw > 0.01) {
+        // Subtle submental shadow contour for sharper jaw
+        targetCtx.save();
+        targetCtx.strokeStyle = `rgba(28, 18, 14, ${state.sim.jaw * 0.24})`;
+        targetCtx.lineWidth = Math.max(4, faceW * 0.036);
+        targetCtx.lineCap = 'round';
+        targetCtx.filter = 'blur(6px)';
+        targetCtx.beginPath();
+        targetCtx.moveTo(p[4].x * w, p[4].y * h);
+        targetCtx.quadraticCurveTo(p[6].x * w, p[6].y * h + faceH * 0.022, p[5].x * w, p[5].y * h);
+        targetCtx.stroke();
+        targetCtx.restore();
+
+        // Subtle lift on the lower brow arch to equalize brow height
+        const lowerBrow = p[8].y > p[9].y ? p[8] : p[9];
+        const bx = lowerBrow.x * w, by = lowerBrow.y * h;
+        const br = faceW * 0.14;
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(bx, by, br, 0, Math.PI * 2);
+        targetCtx.clip();
+        targetCtx.globalAlpha = state.sim.jaw * 0.55;
+        targetCtx.drawImage(out, 0, -faceH * 0.012 * state.sim.jaw);
+        targetCtx.restore();
+      }
+
+      return out;
+    }
+
     function renderCanvas() {
       if (!state.img) return;
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
+      splitOverlay.classList.add('hidden');
 
       const base = document.createElement('canvas');
       base.width = w; base.height = h;
@@ -827,79 +1031,30 @@
         ctx.save(); ctx.translate(mid * 2, 0); ctx.scale(-1, 1);
         ctx.drawImage(base, mid, 0, rw, h, mid, 0, rw, h);
         ctx.restore();
-      } else if (state.mode === 'afterSim' && state.points) {
-        renderNaturalSimulation(base, ctx, w, h);
+      } else if (state.mode === 'afterSim') {
+        const simOut = buildSimulatedCanvas(w, h);
+        ctx.drawImage(simOut, 0, 0);
+      } else if (state.mode === 'splitCompare') {
+        const simOut = buildSimulatedCanvas(w, h);
+        const mid = Math.floor(w * (state.points ? state.points[6].x : 0.5));
+        // Left side of screen: After exercises | Right side of screen: Before exercises
+        ctx.drawImage(simOut, 0, 0, mid, h, 0, 0, mid, h);
+        ctx.drawImage(base, mid, 0, w - mid, h, mid, 0, w - mid, h);
+        ctx.save();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(mid, 0);
+        ctx.lineTo(mid, h);
+        ctx.stroke();
+        ctx.restore();
+        splitOverlay.classList.remove('hidden');
       } else {
         ctx.drawImage(base, 0, 0);
       }
 
-      if (state.showGuides && state.points && state.mode !== 'original') {
+      if (state.showGuides && state.points && state.mode !== 'original' && state.mode !== 'splitCompare') {
         drawAnatomicalZones(w, h);
-      }
-    }
-
-    function renderNaturalSimulation(base, targetCtx, w, h) {
-      targetCtx.drawImage(base, 0, 0);
-      const p = state.points;
-      const midX = ((p[0].x + p[1].x) * 0.5) * w;
-      const faceW = Math.abs(p[3].x - p[2].x) * w;
-      const faceH = Math.abs(p[6].y - p[7].y) * h;
-
-      if (state.sim.sym > 0.01) {
-        const symCanvas = document.createElement('canvas');
-        symCanvas.width = w; symCanvas.height = h;
-        const sctx = symCanvas.getContext('2d');
-        sctx.save(); sctx.translate(midX * 2, 0); sctx.scale(-1, 1);
-        sctx.drawImage(base, 0, 0); sctx.restore();
-
-        targetCtx.save();
-        targetCtx.beginPath();
-        targetCtx.ellipse(midX, (p[2].y + p[6].y) * 0.48 * h, faceW * 0.52, faceH * 0.55, 0, 0, Math.PI * 2);
-        targetCtx.clip();
-        targetCtx.globalAlpha = state.sim.sym * 0.42;
-        targetCtx.drawImage(symCanvas, 0, 0);
-        targetCtx.restore();
-      }
-
-      if (state.sim.underEye > 0.01) {
-        [p[10], p[11]].forEach(hollow => {
-          const ex = hollow.x * w, ey = hollow.y * h;
-          const rx = faceW * 0.14, ry = faceH * 0.045;
-          const grad = targetCtx.createRadialGradient(ex, ey, rx * 0.1, ex, ey, rx);
-          grad.addColorStop(0, `rgba(255, 240, 226, ${state.sim.underEye * 0.25})`);
-          grad.addColorStop(1, 'rgba(255, 240, 226, 0)');
-          targetCtx.save();
-          targetCtx.globalCompositeOperation = 'screen';
-          targetCtx.fillStyle = grad;
-          targetCtx.beginPath(); targetCtx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); targetCtx.fill();
-          targetCtx.restore();
-        });
-      }
-
-      if (state.sim.cheek > 0.01) {
-        [p[2], p[3]].forEach((cheek, idx) => {
-          const cx = cheek.x * w + (idx === 0 ? faceW * 0.08 : -faceW * 0.08);
-          const cy = cheek.y * h - faceH * 0.02;
-          const r = faceW * 0.16;
-          targetCtx.save();
-          targetCtx.beginPath(); targetCtx.arc(cx, cy, r, 0, Math.PI * 2); targetCtx.clip();
-          targetCtx.globalAlpha = state.sim.cheek * 0.48;
-          targetCtx.drawImage(base, 0, -faceH * 0.014 * state.sim.cheek);
-          targetCtx.restore();
-        });
-      }
-
-      if (state.sim.jaw > 0.01) {
-        targetCtx.save();
-        targetCtx.strokeStyle = `rgba(30, 20, 15, ${state.sim.jaw * 0.22})`;
-        targetCtx.lineWidth = Math.max(4, faceW * 0.035);
-        targetCtx.lineCap = 'round';
-        targetCtx.filter = 'blur(6px)';
-        targetCtx.beginPath();
-        targetCtx.moveTo(p[4].x * w, p[4].y * h);
-        targetCtx.quadraticCurveTo(p[6].x * w, p[6].y * h + faceH * 0.02, p[5].x * w, p[5].y * h);
-        targetCtx.stroke();
-        targetCtx.restore();
       }
     }
 
@@ -909,7 +1064,6 @@
       const faceH = Math.abs(p[6].y - p[7].y) * h;
       ctx.save();
 
-      // 1. Midline & Facial Thirds
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 4]);
@@ -919,7 +1073,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Brow Arches Highlight (Amber)
       ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
       ctx.lineWidth = 2.5;
       [p[8], p[9]].forEach(b => {
@@ -929,7 +1082,6 @@
         ctx.stroke();
       });
 
-      // 3. Under-Eye Hollowness Zone (Purple Ellipses)
       ctx.fillStyle = 'rgba(168, 85, 247, 0.16)';
       ctx.strokeStyle = 'rgba(168, 85, 247, 0.75)';
       ctx.lineWidth = 1.5;
@@ -940,7 +1092,6 @@
         ctx.stroke();
       });
 
-      // 4. Cheek Volume & Malar Zone (Emerald Circles)
       ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
       ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
       [p[2], p[3]].forEach((c, idx) => {
@@ -951,7 +1102,6 @@
         ctx.stroke();
       });
 
-      // 5. Jawline Contour
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
       ctx.beginPath();
       ctx.moveTo(p[4].x * w, p[4].y * h);
@@ -959,7 +1109,6 @@
       ctx.lineTo(p[5].x * w, p[5].y * h);
       ctx.stroke();
 
-      // 6. Interactive Control Handles
       const radius = Math.max(6, w * 0.012);
       const colors = [
         '#38bdf8', '#38bdf8', '#10b981', '#10b981',
@@ -1005,7 +1154,6 @@
       const faceH = Math.max(0.1, p[6].y - p[7].y);
       const bizygomatic = Math.max(0.08, Math.hypot(p[3].x - p[2].x, p[3].y - p[2].y));
 
-      // 1. Overall Symmetry
       const rCheek = Math.abs(midX - p[2].x), lCheek = Math.abs(p[3].x - midX);
       const cheekSym = 1 - Math.abs(rCheek - lCheek) / Math.max(rCheek, lCheek, 0.01);
       const rJaw = Math.abs(midX - p[4].x), lJaw = Math.abs(p[5].x - midX);
@@ -1022,7 +1170,6 @@
       document.getElementById('metricEsr').textContent = (Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) / bizygomatic).toFixed(3);
       document.getElementById('symmetryStatusBadge').textContent = rawSym >= 92 ? 'تناسق مرتفع' : 'قابل للتحسين';
 
-      // 2. Brow & Canthal Analysis
       const browDiffPct = Math.abs(p[8].y - p[9].y) / faceH;
       const browTilt = p[8].y < p[9].y ? 'الحاجب الأيمن أعلى قليلاً' : 'الحاجب الأيسر أعلى قليلاً';
       const browSymScore = Math.max(70, Math.min(99, (1 - browDiffPct * 3.5) * 100));
@@ -1034,7 +1181,6 @@
           ? `توازن ممتاز في ارتفاع قوس الحاجبين والمسافة فوق الجفن العلوي.`
           : `يظهر فرق طفيف (${browTilt})؛ يُنصح بتمرين موازنة الحاجبين لتوحيد الارتفاع.`;
 
-      // 3. Under-Eye Hollowness Analysis (comparing under-eye luminance vs cheek highlight)
       const rHollowLum = analyzePixelLuminance(p[10].x, p[10].y, 14);
       const lHollowLum = analyzePixelLuminance(p[11].x, p[11].y, 14);
       const cheekLum = (analyzePixelLuminance(p[2].x + 0.04, p[2].y, 14) + analyzePixelLuminance(p[3].x - 0.04, p[3].y, 14)) * 0.5;
@@ -1047,7 +1193,6 @@
       document.getElementById('zoneEyeHollowDesc').textContent =
         `تباين الظل في المدار السفلي يشير إلى ${hollowStatus} (أكثر وضوحاً ${deeperEye})؛ تمرين شد الجفن السفلي والتصريف اللمفاوي يستهدفان هذه المنطقة مباشرة.`;
 
-      // 4. Cheek Volume & Malar Fullness Analysis
       const jawWidth = Math.hypot(p[5].x - p[4].x, p[5].y - p[4].y);
       const cheekToJawRatio = bizygomatic / Math.max(jawWidth, 0.05);
       const cheekVolLabel = cheekToJawRatio >= 1.16 ? 'حجم وجنتين بارز وممتلئ' : cheekToJawRatio >= 1.08 ? 'حجم خدود متوسط متناسق' : 'خدود نحيفة تحتاج رفع وامتلاء';
@@ -1059,7 +1204,6 @@
       document.getElementById('zoneCheekDesc').textContent =
         `${cheekVolLabel} — ${fullerCheek} أكثر امتلاءً بنسبة ${(Math.abs(cheekSym - 1) * 100).toFixed(1)}% عن الجانب المقابل.`;
 
-      // 5. Jawline & Lower Third Analysis
       const jawBadge = document.getElementById('zoneJawBadge');
       jawBadge.textContent = `تناسق الفك ${(jawSym * 100).toFixed(0)}%`;
       jawBadge.className = jawSym >= 0.90 ? 'zone-score good' : 'zone-score warn';
@@ -1073,6 +1217,61 @@
         • <strong>الحواجب والفك:</strong> استمر على وضعية اللسان (Mewing) وتمرين موازنة الحاجبين لتوحيد الارتفاع.
       `;
     }
+
+    // Generate clean Before & After comparison images
+    function generateAfterImageShowcase() {
+      if (!state.img) {
+        alert('ارفع صورتك أو اختر الصورة التوضيحية أولاً لتوليد نتيجة ما بعد التمارين.');
+        return;
+      }
+      const w = canvas.width, h = canvas.height;
+      const beforeC = document.createElement('canvas');
+      beforeC.width = w; beforeC.height = h;
+      const bctx = beforeC.getContext('2d');
+      bctx.translate(w, 0);
+      bctx.scale(-1, 1);
+      bctx.drawImage(state.img, 0, 0, w, h);
+
+      const afterC = buildSimulatedCanvas(w, h);
+
+      document.getElementById('beforeImgPreview').src = beforeC.toDataURL('image/png');
+      document.getElementById('afterImgPreview').src = afterC.toDataURL('image/png');
+      document.getElementById('generatedCompareCard').classList.remove('hidden');
+
+      // Switch main stage to After-Exercises view so user sees it immediately
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-mode="afterSim"]').classList.add('active');
+      state.mode = 'afterSim';
+      updateMetrics();
+      renderCanvas();
+    }
+
+    document.getElementById('generateAfterBtn').addEventListener('click', generateAfterImageShowcase);
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isStrong = btn.dataset.preset === 'strong';
+        const vals = isStrong
+          ? { sym: 60, cheek: 65, underEye: 70, jaw: 55 }
+          : { sym: 38, cheek: 40, underEye: 45, jaw: 32 };
+        document.getElementById('symStrength').value = vals.sym;
+        document.getElementById('symStrengthVal').textContent = vals.sym + '%';
+        document.getElementById('cheekLift').value = vals.cheek;
+        document.getElementById('cheekLiftVal').textContent = vals.cheek + '%';
+        document.getElementById('underEye').value = vals.underEye;
+        document.getElementById('underEyeVal').textContent = vals.underEye + '%';
+        document.getElementById('jawTone').value = vals.jaw;
+        document.getElementById('jawToneVal').textContent = vals.jaw + '%';
+
+        state.sim = {
+          sym: vals.sym / 100,
+          cheek: vals.cheek / 100,
+          underEye: vals.underEye / 100,
+          jaw: vals.jaw / 100
+        };
+        generateAfterImageShowcase();
+      });
+    });
 
     function getPointerPos(e) {
       const rect = canvas.getBoundingClientRect();
@@ -1162,11 +1361,14 @@
         const val = parseInt(e.target.value, 10);
         document.getElementById(labelId).textContent = val + '%';
         state.sim[key] = val / 100;
-        if (state.mode !== 'afterSim') {
+        if (state.mode !== 'afterSim' && state.mode !== 'splitCompare') {
           document.querySelector('[data-mode="afterSim"]').click();
         } else {
           updateMetrics();
           renderCanvas();
+        }
+        if (!document.getElementById('generatedCompareCard').classList.contains('hidden') && state.img) {
+          document.getElementById('afterImgPreview').src = buildSimulatedCanvas(canvas.width, canvas.height).toDataURL('image/png');
         }
       });
     });
@@ -1183,6 +1385,43 @@
       state.showGuides = prevGuides;
       renderCanvas();
     });
+
+    document.getElementById('downloadSideBySideBtn').addEventListener('click', () => {
+      if (!state.img) return alert('ارفع صورة أولاً لحفظ بطاقة المقارنة.');
+      const w = canvas.width, h = canvas.height;
+      const beforeC = document.createElement('canvas');
+      beforeC.width = w; beforeC.height = h;
+      const bctx = beforeC.getContext('2d');
+      bctx.translate(w, 0); bctx.scale(-1, 1);
+      bctx.drawImage(state.img, 0, 0, w, h);
+
+      const afterC = buildSimulatedCanvas(w, h);
+
+      const card = document.createElement('canvas');
+      card.width = w * 2 + 24;
+      card.height = h + 64;
+      const cctx = card.getContext('2d');
+      cctx.fillStyle = '#070b14';
+      cctx.fillRect(0, 0, card.width, card.height);
+
+      // Right: Before | Left: After (matching RTL reading)
+      cctx.drawImage(afterC, 8, 8, w, h);
+      cctx.drawImage(beforeC, w + 16, 8, w, h);
+
+      cctx.fillStyle = '#6ee7b7';
+      cctx.font = `bold ${Math.max(18, Math.floor(w * 0.032))}px sans-serif`;
+      cctx.textAlign = 'center';
+      cctx.fillText('بعد التمارين (النتيجة المتوقعة)', 8 + w * 0.5, h + 42);
+
+      cctx.fillStyle = '#94a3b8';
+      cctx.fillText('قبل التمارين (الفلتر العاكس)', w + 16 + w * 0.5, h + 42);
+
+      const link = document.createElement('a');
+      link.download = 'FaceAudit_Before_After.png';
+      link.href = card.toDataURL('image/png');
+      link.click();
+    });
   </script>
 </body>
 </html>
+جارٍ تحليل البيانات
