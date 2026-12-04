@@ -50,395 +50,144 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: linear-gradient(135deg, #0ea5e9, #4f46e5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #fff;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: #fff; flex-shrink: 0;
     }
-
     .brand-title { font-size: 16px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: var(--primary); }
 
     .badge-ready {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      white-space: nowrap;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35); white-space: nowrap;
+    }
+    .badge-ready.ok {
+      background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .container {
-      max-width: 1180px;
-      margin: 20px auto 0;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      max-width: 1180px; margin: 20px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: 1fr; gap: 20px;
     }
-
     @media (min-width: 960px) {
-      .container {
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: start;
-      }
+      .container { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
     }
 
-    .col-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
+    .col-stack { display: flex; flex-direction: column; gap: 16px; }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .action-grid { grid-template-columns: 1fr 1fr 1fr; }
-    }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (min-width: 520px) { .action-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
     .btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 10px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-main);
-      transition: 0.2s ease;
-      text-align: center;
-      overflow: hidden;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      gap: 6px; padding: 12px 10px; border-radius: 12px; font-size: 13px;
+      font-weight: 700; cursor: pointer; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-main); text-align: center; overflow: hidden;
     }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+    .btn-live { grid-column: span 2; background: rgba(79, 70, 229, 0.22); border-color: rgba(99, 102, 241, 0.45); color: #c7d2fe; }
+    @media (min-width: 520px) { .btn-live { grid-column: span 1; } }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      border-color: #38bdf8;
-      color: #fff;
-    }
-
-    .btn-live {
-      grid-column: span 2;
-      background: rgba(79, 70, 229, 0.22);
-      border-color: rgba(99, 102, 241, 0.45);
-      color: #c7d2fe;
-    }
-
-    @media (min-width: 520px) {
-      .btn-live { grid-column: span 1; }
-    }
-
-    .file-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-    }
+    .file-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
     .stage-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 540px;
-      background: #050810;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 540px;
+      background: #050810; border-radius: 16px; border: 1px solid var(--border);
+      overflow: hidden; touch-action: none;
     }
-
-    .stage-box canvas,
-    .stage-box video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .stage-box canvas, .stage-box video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
     }
 
     .empty-state {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      z-index: 10;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 10;
     }
-
     .empty-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin-bottom: 12px;
+      width: 60px; height: 60px; border-radius: 16px; background: var(--bg-panel);
+      border: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: 28px; margin-bottom: 12px;
     }
-
     .empty-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .empty-desc { font-size: 12px; color: var(--text-muted); max-width: 300px; margin-bottom: 16px; }
-
     .btn-demo {
-      padding: 9px 16px;
-      border-radius: 10px;
-      background: var(--bg-panel);
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 9px 16px; border-radius: 10px; background: var(--bg-panel);
+      border: 1px solid var(--primary); color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .live-bar {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 30;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(7, 11, 20, 0.92);
-      padding: 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 30;
+      display: flex; justify-content: space-between; gap: 8px;
+      background: rgba(7, 11, 20, 0.92); padding: 8px; border-radius: 12px; border: 1px solid var(--border);
     }
-
-    .live-bar button {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .live-bar button { padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .loupe {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 100px !important;
-      height: 100px !important;
-      border-radius: 50%;
-      border: 2px solid var(--primary);
-      z-index: 40;
-      pointer-events: none;
+      position: absolute; top: 12px; right: 12px; width: 104px !important; height: 104px !important;
+      border-radius: 50%; border: 2px solid var(--amber); z-index: 40; pointer-events: none;
     }
-
+    .drag-tag {
+      position: absolute; top: 12px; left: 12px; z-index: 40; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--amber); color: #fcd34d; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 8px; pointer-events: none;
+    }
     .hidden { display: none !important; }
 
-    .row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .section-label { font-size: 13px; font-weight: 800; }
     .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
 
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 560px) {
-      .modes-grid { grid-template-columns: repeat(5, 1fr); }
-    }
+    .modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .modes-grid { grid-template-columns: repeat(5, 1fr); } }
 
     .mode-btn {
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
+      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
     }
+    .mode-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; }
 
-    .mode-btn.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff;
-      border-color: #38bdf8;
-    }
-
-    .sim-box {
-      background: #0a101d;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .sliders-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .sliders-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .slider-item label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-bottom: 4px;
-    }
-
+    .sim-box { background: #0a101d; border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 520px) { .sliders-grid { grid-template-columns: 1fr 1fr; } }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
     .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); }
 
     .btn-save {
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 5px 10px; border-radius: 8px; background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4); color: var(--primary); font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    @media (min-width: 520px) {
-      .metrics-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .metric-card {
-      background: #0a101d;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+    @media (min-width: 520px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); } }
+    .metric-card { background: #0a101d; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
     .metric-title { font-size: 11px; color: var(--text-muted); }
     .metric-val { font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 2px; }
     .metric-val.green { color: var(--emerald); }
 
-    .note-box {
-      background: #0a101d;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
+    .note-box { background: #0a101d; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12px; color: #cbd5e1; }
 
-    .ex-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0 14px;
-    }
-
+    .ex-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
     .ex-tab {
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    .ex-tab.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; }
 
-    .ex-tab.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff;
-      border-color: #38bdf8;
-    }
-
-    .ex-card {
-      background: #0a101d;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .ex-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
+    .ex-card { background: #0a101d; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .ex-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
     .ex-title { font-size: 13px; font-weight: 800; color: var(--primary); }
-    .ex-reps {
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
+    .ex-reps { font-size: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
     .ex-target { font-size: 11px; color: #fcd34d; margin-bottom: 10px; font-weight: 600; }
-
-    .ex-svg {
-      width: 100%;
-      height: 125px;
-      background: #050810;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-
+    .ex-svg { width: 100%; height: 125px; background: #050810; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
     .ex-steps { padding-right: 18px; font-size: 12px; color: #cbd5e1; }
     .ex-steps li { margin-bottom: 4px; }
   </style>
@@ -451,10 +200,10 @@
         <div class="brand-logo">FA</div>
         <div>
           <div class="brand-title">FaceAudit & Looksmaxing Pro</div>
-          <div class="brand-sub">الفلتر العاكس الحقيقي • تحليل التناسق • محاكاة ما بعد التمارين</div>
+          <div class="brand-sub">الفلتر العاكس الحقيقي • تحليل 478 نقطة • محاكاة ما بعد التمارين</div>
         </div>
       </div>
-      <span class="badge-ready">جاهز للعمل</span>
+      <span id="engineBadge" class="badge-ready">جاري تحميل المحرك...</span>
     </div>
   </header>
 
@@ -479,7 +228,7 @@
           <div class="empty-icon">🪞</div>
           <div class="empty-title">ارفع صورتك أو افتح الكاميرا</div>
           <p class="empty-desc">
-            يعرض صورتك بالفلتر العاكس (كما يراك الناس في الكاميرا الخلفية) مع الحفاظ على الخلفية كاملة، ويحاكي النتيجة الطبيعية بعد التمارين.
+            يكتشف التطبيق 478 نقطة تشريحية على وجهك تلقائياً، ويعرض صورتك بالفلتر العاكس مع الحفاظ على الخلفية كاملة ويحاكي نتيجة التمارين.
           </p>
           <button id="demoSampleBtn" type="button" class="btn-demo">🧪 تجربة بصورة توضيحية جاهزة</button>
         </div>
@@ -493,7 +242,8 @@
           <button id="stopCamBtn" type="button" style="background:#7f1d1d;color:#fecaca;">إغلاق</button>
         </div>
 
-        <canvas id="loupeCanvas" width="100" height="100" class="loupe hidden"></canvas>
+        <div id="dragTag" class="drag-tag hidden">نقطة القياس</div>
+        <canvas id="loupeCanvas" width="104" height="104" class="loupe hidden"></canvas>
       </div>
 
       <div class="card">
@@ -537,7 +287,7 @@
               <input id="jawTone" type="range" min="0" max="65" value="25" />
             </div>
           </div>
-          <p style="font-size:11px;color:#94a3b8;margin-top:8px;">💡 اسحب النقاط الزرقاء على الصورة بإصبعك لضبطها بدقة على ملامحك.</p>
+          <p style="font-size:11px;color:#94a3b8;margin-top:8px;">💡 يتم تحديد النقاط تلقائياً، ويمكنك سحب أي نقطة بإصبعك لتعديلها بدقة.</p>
         </div>
       </div>
     </div>
@@ -586,7 +336,9 @@
     </div>
   </main>
 
-  <script>
+  <script type="module">
+    import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
     const EXERCISES = {
       undereye: [
         {
@@ -687,11 +439,18 @@
       ]
     };
 
+    const POINT_NAMES = [
+      "العين اليمنى", "العين اليسرى", "الخد الأيمن", "الخد الأيسر",
+      "زاوية الفك اليمنى", "زاوية الفك اليسرى", "الذقن", "منتصف الجبهة"
+    ];
+
     const state = {
       img: null,
       mode: 'inverted',
       showGuides: true,
       points: null,
+      meshPoints: null,
+      landmarker: null,
       draggingIdx: -1,
       stream: null,
       facingMode: 'user',
@@ -702,6 +461,31 @@
     const ctx = canvas.getContext('2d');
     const loupeCanvas = document.getElementById('loupeCanvas');
     const loupeCtx = loupeCanvas.getContext('2d');
+    const engineBadge = document.getElementById('engineBadge');
+    const dragTag = document.getElementById('dragTag');
+
+    // Initialize MediaPipe 478 Landmarker
+    async function initMediaPipe() {
+      try {
+        const vision = await FilesetResolver.forVisionTasks(
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+        );
+        state.landmarker = await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+            delegate: "CPU"
+          },
+          runningMode: "IMAGE",
+          numFaces: 1
+        });
+        engineBadge.textContent = "محرك 478 نقطة جاهز ✓";
+        engineBadge.classList.add('ok');
+        if (state.img) detectLandmarksOnImage();
+      } catch (err) {
+        engineBadge.textContent = "وضع الضبط اليدوي جاهز";
+      }
+    }
+    initMediaPipe();
 
     function renderExercises(cat) {
       const container = document.getElementById('exerciseContainer');
@@ -735,56 +519,76 @@
 
     function initDefaultPoints() {
       state.points = [
-        { x: 0.39, y: 0.41 },
-        { x: 0.61, y: 0.41 },
-        { x: 0.31, y: 0.52 },
-        { x: 0.69, y: 0.52 },
-        { x: 0.34, y: 0.68 },
-        { x: 0.66, y: 0.68 },
-        { x: 0.50, y: 0.78 },
-        { x: 0.50, y: 0.25 }
+        { x: 0.39, y: 0.41 }, { x: 0.61, y: 0.41 },
+        { x: 0.31, y: 0.52 }, { x: 0.69, y: 0.52 },
+        { x: 0.34, y: 0.68 }, { x: 0.66, y: 0.68 },
+        { x: 0.50, y: 0.78 }, { x: 0.50, y: 0.25 }
       ];
     }
 
-    async function loadImageFromSrc(src) {
+    function detectLandmarksOnImage() {
+      if (!state.img) return;
+      const tmp = document.createElement('canvas');
+      tmp.width = canvas.width;
+      tmp.height = canvas.height;
+      const tctx = tmp.getContext('2d');
+      tctx.translate(tmp.width, 0);
+      tctx.scale(-1, 1);
+      tctx.drawImage(state.img, 0, 0);
+
+      if (state.landmarker) {
+        try {
+          const result = state.landmarker.detect(tmp);
+          if (result && result.faceLandmarks && result.faceLandmarks.length > 0) {
+            const lm = result.faceLandmarks[0];
+            state.meshPoints = lm;
+            // Map exact anatomical landmarks (viewer left = user right in inverted view)
+            const leftPupil = lm[468] || lm[33];
+            const rightPupil = lm[473] || lm[263];
+            const viewerLeftEye = leftPupil.x < rightPupil.x ? leftPupil : rightPupil;
+            const viewerRightEye = leftPupil.x < rightPupil.x ? rightPupil : leftPupil;
+
+            const cheekA = lm[234], cheekB = lm[454];
+            const viewerLeftCheek = cheekA.x < cheekB.x ? cheekA : cheekB;
+            const viewerRightCheek = cheekA.x < cheekB.x ? cheekB : cheekA;
+
+            const jawA = lm[172], jawB = lm[397];
+            const viewerLeftJaw = jawA.x < jawB.x ? jawA : jawB;
+            const viewerRightJaw = jawA.x < jawB.x ? jawB : jawA;
+
+            state.points = [
+              { x: viewerLeftEye.x,   y: viewerLeftEye.y },
+              { x: viewerRightEye.x,  y: viewerRightEye.y },
+              { x: viewerLeftCheek.x, y: viewerLeftCheek.y },
+              { x: viewerRightCheek.x,y: viewerRightCheek.y },
+              { x: viewerLeftJaw.x,   y: viewerLeftJaw.y },
+              { x: viewerRightJaw.x,  y: viewerRightJaw.y },
+              { x: lm[152].x,         y: lm[152].y }, // Chin
+              { x: lm[10].x,          y: lm[10].y }   // Forehead hairline/top
+            ];
+            engineBadge.textContent = "تم كشف 478 نقطة بدقة ✓";
+            engineBadge.classList.add('ok');
+            updateMetrics();
+            renderCanvas();
+            return;
+          }
+        } catch (e) {}
+      }
+      updateMetrics();
+      renderCanvas();
+    }
+
+    function loadImageFromSrc(src) {
       const img = new Image();
-      img.onload = async () => {
+      img.onload = () => {
         stopLiveCamera();
         state.img = img;
+        state.meshPoints = null;
         document.getElementById('emptyState').classList.add('hidden');
         canvas.width = img.naturalWidth || 720;
         canvas.height = img.naturalHeight || 960;
         initDefaultPoints();
-
-        if ('FaceDetector' in window) {
-          try {
-            const tmp = document.createElement('canvas');
-            tmp.width = canvas.width; tmp.height = canvas.height;
-            const tctx = tmp.getContext('2d');
-            tctx.translate(tmp.width, 0); tctx.scale(-1, 1);
-            tctx.drawImage(img, 0, 0);
-            const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 });
-            const faces = await detector.detect(tmp);
-            if (faces && faces.length > 0) {
-              const box = faces[0].boundingBox;
-              const cx = (box.x + box.width * 0.5) / canvas.width;
-              const top = box.y / canvas.height, fw = box.width / canvas.width, fh = box.height / canvas.height;
-              state.points = [
-                { x: cx - fw * 0.20, y: top + fh * 0.36 },
-                { x: cx + fw * 0.20, y: top + fh * 0.36 },
-                { x: cx - fw * 0.34, y: top + fh * 0.55 },
-                { x: cx + fw * 0.34, y: top + fh * 0.55 },
-                { x: cx - fw * 0.30, y: top + fh * 0.78 },
-                { x: cx + fw * 0.30, y: top + fh * 0.78 },
-                { x: cx, y: top + fh * 0.96 },
-                { x: cx, y: top + fh * 0.08 }
-              ];
-            }
-          } catch (e) {}
-        }
-
-        updateMetrics();
-        renderCanvas();
+        detectLandmarksOnImage();
       };
       img.src = src;
     }
@@ -986,24 +790,39 @@
     function drawGuides(w, h) {
       const p = state.points;
       ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
-      ctx.lineWidth = 1.5;
+
+      // Subtle 478 mesh dots if available
+      if (state.meshPoints) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+        for (let i = 0; i < state.meshPoints.length; i += 4) {
+          const mp = state.meshPoints[i];
+          ctx.fillRect(mp.x * w, mp.y * h, 2, 2);
+        }
+      }
+
+      // Midline
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+      ctx.lineWidth = Math.max(1.5, w * 0.0025);
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
       ctx.moveTo(p[7].x * w, p[7].y * h - 15);
       ctx.lineTo(p[6].x * w, p[6].y * h + 15);
       ctx.stroke();
 
+      // Cheek & Jaw lines
       ctx.setLineDash([]);
-      ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
       ctx.beginPath();
       ctx.moveTo(p[2].x * w, p[2].y * h); ctx.lineTo(p[3].x * w, p[3].y * h);
       ctx.moveTo(p[4].x * w, p[4].y * h); ctx.lineTo(p[5].x * w, p[5].y * h);
+      ctx.moveTo(p[0].x * w, p[0].y * h); ctx.lineTo(p[1].x * w, p[1].y * h);
       ctx.stroke();
 
+      // Control Handles
+      const radius = Math.max(7, w * 0.014);
       p.forEach((pt, idx) => {
         ctx.beginPath();
-        ctx.arc(pt.x * w, pt.y * h, Math.max(6, w * 0.012), 0, Math.PI * 2);
+        ctx.arc(pt.x * w, pt.y * h, radius, 0, Math.PI * 2);
         ctx.fillStyle = idx === state.draggingIdx ? '#f59e0b' : '#38bdf8';
         ctx.fill();
         ctx.lineWidth = 2;
@@ -1056,13 +875,15 @@
     function onPointerDown(e) {
       if (!state.points || !state.showGuides) return;
       const pos = getPointerPos(e);
-      let bestIdx = -1, bestDist = 0.06;
+      let bestIdx = -1, bestDist = 0.08;
       state.points.forEach((pt, idx) => {
         const d = Math.hypot(pt.x - pos.x, pt.y - pos.y);
         if (d < bestDist) { bestDist = d; bestIdx = idx; }
       });
       if (bestIdx !== -1) {
         state.draggingIdx = bestIdx;
+        dragTag.textContent = POINT_NAMES[bestIdx];
+        dragTag.classList.remove('hidden');
         loupeCanvas.classList.remove('hidden');
         e.preventDefault();
       }
@@ -1077,18 +898,19 @@
       renderCanvas();
 
       const lx = pos.x * canvas.width, ly = pos.y * canvas.height;
-      loupeCtx.clearRect(0, 0, 100, 100);
-      loupeCtx.drawImage(canvas, lx - 35, ly - 35, 70, 70, 0, 0, 100, 100);
-      loupeCtx.strokeStyle = '#38bdf8';
+      loupeCtx.clearRect(0, 0, 104, 104);
+      loupeCtx.drawImage(canvas, lx - 35, ly - 35, 70, 70, 0, 0, 104, 104);
+      loupeCtx.strokeStyle = '#f59e0b';
       loupeCtx.beginPath();
-      loupeCtx.moveTo(50, 0); loupeCtx.lineTo(50, 100);
-      loupeCtx.moveTo(0, 50); loupeCtx.lineTo(100, 50);
+      loupeCtx.moveTo(52, 0); loupeCtx.lineTo(52, 104);
+      loupeCtx.moveTo(0, 52); loupeCtx.lineTo(104, 52);
       loupeCtx.stroke();
     }
 
     function onPointerUp() {
       if (state.draggingIdx !== -1) {
         state.draggingIdx = -1;
+        dragTag.classList.add('hidden');
         loupeCanvas.classList.add('hidden');
         renderCanvas();
       }
