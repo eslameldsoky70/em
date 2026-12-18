@@ -367,43 +367,77 @@
 
         <!-- Post-Exercise Image Generator Box -->
         <div class="sim-box">
-          <!-- Gemini AI Image Generation Section -->
-          <div style="background:linear-gradient(135deg,#0c1428,#16132b);border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:10px 12px;margin-bottom:12px;">
-            <div class="row-between" style="margin-bottom:6px;">
-              <span style="font-size:12px;font-weight:800;color:#38bdf8;">✨ توليد صورة النتيجة عبر Gemini AI</span>
-              <span id="geminiStatusBadge" class="zone-score" style="font-size:10px;">جاهز</span>
+          <!-- Primary Local Instant Simulation Bar -->
+          <div style="background:linear-gradient(135deg,#071a16,#0d1f2d);border:1px solid rgba(16,185,129,0.45);border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+            <div class="row-between" style="margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:800;color:#6ee7b7;">⚡ المحاكاة الفورية المحلية (تعمل بدون API ومجاناً)</span>
+              <span class="zone-score good" style="font-size:10px;">الافتراضي ✓</span>
             </div>
-            <div style="display:flex;gap:6px;margin-bottom:6px;">
-              <input id="geminiApiKey" type="password" placeholder="أدخل مفتاح Gemini API Key (يُحفظ في متصفحك فقط)..." style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#f8fafc;font-size:11px;" />
-              <button id="saveGeminiKeyBtn" type="button" style="padding:7px 10px;border-radius:8px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">حفظ</button>
-              <button id="toggleKeyVisBtn" type="button" title="إظهار/إخفاء المفتاح" style="padding:7px 9px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:11px;cursor:pointer;">👁️</button>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-              <select id="geminiModelSelect" style="flex:1;min-width:160px;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#e2e8f0;font-size:11px;">
-                <option value="gemini-2.5-flash-image">gemini-2.5-flash-image (الأحدث)</option>
-                <option value="gemini-2.0-flash-exp-image-generation">gemini-2.0-flash-exp-image-generation</option>
-              </select>
-              <select id="geminiGoalSelect" style="flex:1;min-width:150px;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#e2e8f0;font-size:11px;">
-                <option value="balanced">تصحيح اعوجاج الفك + تناسق طبيعي</option>
-                <option value="debloat">تصريف سوائل الوجه ونحت الفك</option>
-                <option value="full">تحول شامل (12 أسبوع) — فك وحواجب وخدود</option>
-              </select>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button id="generateGeminiBtn" type="button" class="btn-generate" style="flex:1;background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:#60a5fa;">🪄 توليد الصورة الحقيقية بـ Gemini</button>
-              <button id="generateAfterBtn" type="button" class="preset-btn" style="padding:8px 10px;font-size:11px;">⚡ محاكاة فورية محلية</button>
-            </div>
-            <div id="geminiMsgBox" style="font-size:10px;color:#94a3b8;margin-top:6px;">
-              * يمكنك الحصول على مفتاح مجاني من Google AI Studio. يتم الإرسال مباشرة من متصفحك إلى Gemini دون أي خادم وسيط.
+            <button id="generateAfterBtn" type="button" class="btn-generate" style="width:100%;margin-bottom:8px;padding:10px 12px;font-size:13px;">⚡ توليد محاكاة فورية محلية (بدون مفتاح)</button>
+            <div class="gen-bar" style="margin-bottom:0;padding-bottom:0;border-bottom:none;">
+              <span style="font-size:11px;font-weight:700;color:#cbd5e1;">ضبط سريع للمحاكاة:</span>
+              <div class="preset-group">
+                <button type="button" class="preset-btn" data-preset="natural">طبيعي (4 أسابيع)</button>
+                <button type="button" class="preset-btn" data-preset="strong">متقدم (12 أسبوع)</button>
+              </div>
             </div>
           </div>
 
-          <div class="gen-bar">
-            <span style="font-size:11px;font-weight:700;color:#cbd5e1;">ضبط المحاكاة المحلية السريعة:</span>
-            <div class="preset-group">
-              <button type="button" class="preset-btn" data-preset="natural">طبيعي (4 أسابيع)</button>
-              <button type="button" class="preset-btn" data-preset="strong">متقدم (12 أسبوع)</button>
+          <!-- Gemini Prompt & Send Box (For Gemini Plus / Web / Mobile App) -->
+          <div style="background:linear-gradient(135deg,#0c1428,#16132b);border:1px solid rgba(56,189,248,0.45);border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:800;color:#38bdf8;">🪄 برومبت Gemini الجاهز (لاشتراكك في Plus بدون API)</span>
+              <span id="geminiPromptBadge" class="zone-score" style="font-size:10px;">يتحدث تلقائياً</span>
             </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <select id="geminiGoalSelect" style="flex:1;min-width:180px;padding:7px 8px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#e2e8f0;font-size:11px;">
+                <option value="balanced">تصحيح اعوجاج الفك + تناسق طبيعي</option>
+                <option value="debloat">تصريف سوائل الوجه ونحت الفك (Debloat)</option>
+                <option value="full">تحول شامل (12 أسبوع) — فك وحواجب وخدود</option>
+              </select>
+              <button id="refreshPromptBtn" type="button" style="padding:7px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:11px;font-weight:700;cursor:pointer;">🔄 تحديث البرومبت</button>
+            </div>
+
+            <textarea id="geminiPromptBox" rows="4" dir="ltr" placeholder="سيظهر هنا البرومبت المخصص لصورتك..." style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#e2e8f0;font-size:11px;line-height:1.45;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:8px;"></textarea>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+              <button id="copyAndOpenGeminiBtn" type="button" class="btn-generate" style="background:linear-gradient(135deg,#2563eb,#7c3aed);border-color:#60a5fa;font-size:11px;padding:9px 8px;">📋 نسخ البرومبت + فتح Gemini</button>
+              <button id="shareToGeminiAppBtn" type="button" style="padding:9px 8px;border-radius:10px;border:1px solid #e879f9;background:rgba(192,38,211,0.22);color:#f5d0fe;font-size:11px;font-weight:800;cursor:pointer;">📲 مشاركة الصورة والبرومبت للتطبيق</button>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="copyPromptOnlyBtn" type="button" style="flex:1;padding:7px 8px;border-radius:8px;border:1px solid #38bdf8;background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer;">📋 نسخ البرومبت فقط</button>
+              <button id="downloadCleanForGeminiBtn" type="button" style="flex:1;padding:7px 8px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.12);color:#6ee7b7;font-size:11px;font-weight:700;cursor:pointer;">📥 تحميل الصورة النظيفة (بدون خطوط)</button>
+            </div>
+
+            <div id="geminiMsgBox" style="font-size:10px;color:#94a3b8;margin-top:6px;line-height:1.5;">
+              * على <strong>الموبايل</strong>: زر «مشاركة الصورة والبرومبت للتطبيق» يرسل الصورة والبرومبت معاً مباشرة إلى تطبيق Gemini بضغطة واحدة.<br>
+              * على <strong>الكمبيوتر</strong>: المتصفح لا يسمح برفع ملف تلقائياً داخل صفحة Gemini؛ اضغط «نسخ البرومبت + فتح Gemini» ثم اعمل <strong>Ctrl+V</strong> وأرفق الصورة النظيفة واضغط إرسال.
+            </div>
+
+            <!-- Collapsible Optional API Key Section -->
+            <details style="margin-top:8px;border-top:1px dashed #334155;padding-top:8px;">
+              <summary style="font-size:11px;color:#94a3b8;cursor:pointer;font-weight:700;">⚙️ خيار متقدم: توليد مباشر عبر Gemini API Key (يتطلب باقة API مدفوعة)</summary>
+              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span style="font-size:10px;color:#cbd5e1;">مفتاح API (يُحفظ في متصفحك فقط):</span>
+                  <span id="geminiStatusBadge" class="zone-score" style="font-size:10px;">اختياري</span>
+                </div>
+                <div style="display:flex;gap:6px;margin-bottom:6px;">
+                  <input id="geminiApiKey" type="password" placeholder="AIza..." style="flex:1;padding:6px 9px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#f8fafc;font-size:11px;" />
+                  <button id="saveGeminiKeyBtn" type="button" style="padding:6px 10px;border-radius:8px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">حفظ</button>
+                  <button id="toggleKeyVisBtn" type="button" title="إظهار/إخفاء المفتاح" style="padding:6px 8px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:11px;cursor:pointer;">👁️</button>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <select id="geminiModelSelect" style="flex:1;padding:6px 8px;border-radius:8px;border:1px solid #334155;background:#070b14;color:#e2e8f0;font-size:11px;">
+                    <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (الأحدث)</option>
+                    <option value="gemini-2.5-flash-image">gemini-2.5-flash-image</option>
+                  </select>
+                  <button id="generateGeminiBtn" type="button" style="padding:6px 12px;border-radius:8px;border:1px solid #60a5fa;background:#2563eb;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">توليد بالـ API</button>
+                </div>
+              </div>
+            </details>
           </div>
 
           <div class="sliders-grid">
@@ -2200,6 +2234,7 @@
         2. <strong>الأولوية الثانية (${weakestMetrics[1].name}):</strong> ${weakestMetrics[1].fix}.<br>
         3. <strong>ملاحظة التصوير:</strong> النسب محسوبة بدقة من 478 نقطة تشريحية؛ اضغط على <strong>«✨ توليد صورة ما بعد التمارين»</strong> لمشاهدة النتيجة المتوقعة.
       `;
+      if (typeof updateGeminiPromptBox === 'function') updateGeminiPromptBox();
     }
 
     function generateAfterImageShowcase() {
@@ -2538,7 +2573,138 @@
       updateTimerDisplay();
     });
 
-    // --- Gemini AI Image Generation Integration ---
+    // --- Gemini Prompt Builder, Copy/Open, Share to App & Optional API Integration ---
+    function buildGeminiPromptText() {
+      const goal = document.getElementById('geminiGoalSelect')?.value || 'balanced';
+      const jawPctText = document.getElementById('jawDevPctVal')?.textContent || '--%';
+      const jawDirText = document.getElementById('jawDevDirVal')?.textContent || '';
+
+      let jawDetail = '';
+      if (jawPctText && jawPctText !== '--%') {
+        const numericPct = parseFloat(jawPctText);
+        if (!isNaN(numericPct) && numericPct > 4.5) {
+          jawDetail = ` Gently correct the detected ${jawPctText} jaw deviation (${jawDirText}) so the chin centers naturally with the facial midline and both jaw angles match cleanly.`;
+        } else {
+          jawDetail = ` Maintain the natural centered chin alignment while slightly refining jawline sharpness and bilateral balance.`;
+        }
+      }
+
+      let goalInstruction = 'Make the jawline more symmetrical, gently balance the left and right eyebrows and cheeks, slightly reduce facial puffiness/bloating, and improve under-eye brightness.';
+      if (goal === 'debloat') {
+        goalInstruction = 'Focus on realistic facial debloating (lymphatic drainage effect): slightly reduce water retention and puffiness in the cheeks, under-eyes, and lower jaw so the jawline and cheekbones appear naturally sharper and cleaner.';
+      } else if (goal === 'full') {
+        goalInstruction = 'Show a realistic 12-week natural softmaxxing transformation: improved bilateral facial symmetry, corrected mild jaw deviation, balanced eyebrows, defined lean jawline and cheekbones, reduced under-eye hollowness/dark circles, and clearer even skin tone.';
+      }
+
+      return `Edit this portrait photo strictly keeping the EXACT same person identity, ethnicity, age, hair, clothing, lighting, background, and camera angle. ${goalInstruction}${jawDetail} Keep the result 100% photorealistic, natural, subtle, and unedited-looking. Do NOT draw any text, lines, overlays, watermarks, or labels on the image.`;
+    }
+
+    function updateGeminiPromptBox() {
+      const box = document.getElementById('geminiPromptBox');
+      if (box) {
+        box.value = buildGeminiPromptText();
+      }
+    }
+
+    // Initialize prompt box immediately and update whenever goal changes
+    updateGeminiPromptBox();
+    document.getElementById('geminiGoalSelect').addEventListener('change', updateGeminiPromptBox);
+    document.getElementById('refreshPromptBtn').addEventListener('click', () => {
+      updateGeminiPromptBox();
+      document.getElementById('geminiMsgBox').innerHTML = '<span style="color:#6ee7b7;">🔄 تم تحديث البرومبت حسب أحدث قياسات صورتك.</span>';
+    });
+
+    // Helper: build clean oriented image canvas (no overlays/lines)
+    function buildCleanGeminiCanvas(maxDim = 1024) {
+      const scale = Math.min(1, maxDim / Math.max(canvas.width || 720, canvas.height || 960));
+      const tw = Math.round((canvas.width || 720) * scale);
+      const th = Math.round((canvas.height || 960) * scale);
+      const sendC = document.createElement('canvas');
+      sendC.width = tw; sendC.height = th;
+      drawOrientedBase(sendC.getContext('2d'), tw, th, true);
+      return sendC;
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.getElementById('geminiPromptBox');
+      ta.select();
+      return document.execCommand('copy');
+    }
+
+    document.getElementById('copyPromptOnlyBtn').addEventListener('click', async () => {
+      const prompt = document.getElementById('geminiPromptBox').value.trim() || buildGeminiPromptText();
+      const msgBox = document.getElementById('geminiMsgBox');
+      try {
+        await copyTextSafe(prompt);
+        msgBox.innerHTML = '<span style="color:#6ee7b7;">✅ تم نسخ البرومبت إلى الحافظة — الصقه داخل Gemini وأرفق صورتك.</span>';
+      } catch (e) {
+        msgBox.innerHTML = '<span style="color:#fcd34d;">⚠️ حدد النص داخل مربع البرومبت واضغط نسخ (Ctrl+C).</span>';
+      }
+    });
+
+    document.getElementById('copyAndOpenGeminiBtn').addEventListener('click', async () => {
+      const prompt = document.getElementById('geminiPromptBox').value.trim() || buildGeminiPromptText();
+      const msgBox = document.getElementById('geminiMsgBox');
+      try {
+        await copyTextSafe(prompt);
+        msgBox.innerHTML = '<span style="color:#6ee7b7;">✅ تم نسخ البرومبت وفتح Gemini — الصق البرومبت (Ctrl+V) وأرفق الصورة النظيفة واضغط إرسال.</span>';
+      } catch (e) {
+        msgBox.innerHTML = '<span style="color:#fcd34d;">تم فتح Gemini — انسخ البرومبت من المربع أعلاه وأرفق صورتك.</span>';
+      }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('downloadCleanForGeminiBtn').addEventListener('click', () => {
+      if (!state.img) {
+        alert('ارفع صورتك أو التقطها بالكاميرا أولاً.');
+        return;
+      }
+      const cleanC = buildCleanGeminiCanvas(1280);
+      const link = document.createElement('a');
+      link.download = 'FaceAudit_Clean_For_Gemini.jpg';
+      link.href = cleanC.toDataURL('image/jpeg', 0.92);
+      link.click();
+      document.getElementById('geminiMsgBox').innerHTML = '<span style="color:#6ee7b7;">📥 تم تحميل الصورة النظيفة بدون خطوط — ارفعها مع البرومبت في Gemini.</span>';
+    });
+
+    document.getElementById('shareToGeminiAppBtn').addEventListener('click', async () => {
+      const prompt = document.getElementById('geminiPromptBox').value.trim() || buildGeminiPromptText();
+      const msgBox = document.getElementById('geminiMsgBox');
+
+      if (!state.img) {
+        alert('ارفع صورتك أو التقطها بالكاميرا أولاً قبل المشاركة.');
+        return;
+      }
+
+      try {
+        const cleanC = buildCleanGeminiCanvas(1024);
+        const blob = await new Promise(res => cleanC.toBlob(res, 'image/jpeg', 0.9));
+        const file = new File([blob], 'faceaudit_portrait.jpg', { type: 'image/jpeg' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file], text: prompt })) {
+          await navigator.share({
+            files: [file],
+            text: prompt,
+            title: 'FaceAudit Portrait Edit'
+          });
+          msgBox.innerHTML = '<span style="color:#6ee7b7;">✅ تم فتح قائمة المشاركة — اختر تطبيق Gemini واضغط إرسال!</span>';
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      // Fallback for desktop browsers that do not support file sharing
+      try { await copyTextSafe(prompt); } catch (e) {}
+      msgBox.innerHTML = '<span style="color:#fcd34d;">متصفح الكمبيوتر لا يدعم إرسال الملف مباشرة للتطبيق؛ تم <strong>نسخ البرومبت</strong>، اضغط «تحميل الصورة النظيفة» ثم الصقها في Gemini.</span>';
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    });
+
+    // Optional Direct Gemini API Key Integration
     const geminiKeyInput = document.getElementById('geminiApiKey');
     const savedGeminiKey = localStorage.getItem('faceaudit_gemini_api_key') || '';
     if (savedGeminiKey) {
@@ -2575,39 +2741,22 @@
       const btn = document.getElementById('generateGeminiBtn');
 
       if (!apiKey) {
-        msgBox.innerHTML = '<span style="color:#fcd34d;">⚠️ أدخل مفتاح Gemini API أولاً، أو استخدم زر «محاكاة فورية محلية» بدون مفتاح.</span>';
+        msgBox.innerHTML = '<span style="color:#fcd34d;">⚠️ أدخل مفتاح Gemini API أولاً، أو استخدم زر «نسخ البرومبت + فتح Gemini» لاشتراك Plus.</span>';
         geminiKeyInput.focus();
         return;
       }
 
       const model = document.getElementById('geminiModelSelect').value;
-      const goal = document.getElementById('geminiGoalSelect').value;
-
-      // Build clean base64 image (oriented true/inverted view, resized max 1024px for speed)
-      const maxDim = 1024;
-      const scale = Math.min(1, maxDim / Math.max(canvas.width, canvas.height));
-      const tw = Math.round(canvas.width * scale);
-      const th = Math.round(canvas.height * scale);
-      const sendC = document.createElement('canvas');
-      sendC.width = tw; sendC.height = th;
-      drawOrientedBase(sendC.getContext('2d'), tw, th, true);
+      const sendC = buildCleanGeminiCanvas(1024);
       const beforeDataUrl = sendC.toDataURL('image/jpeg', 0.9);
       const base64Image = beforeDataUrl.split(',')[1];
-
-      let goalInstruction = 'Make the jawline more symmetrical by correcting subtle jaw deviation, gently balancing the left and right eyebrows and cheeks, slightly reducing facial puffiness/bloating, and improving under-eye brightness.';
-      if (goal === 'debloat') {
-        goalInstruction = 'Focus on realistic facial debloating (lymphatic drainage effect): slightly reduce water retention and puffiness in the cheeks, under-eyes, and lower jaw so the jawline and cheekbones appear naturally sharper and cleaner.';
-      } else if (goal === 'full') {
-        goalInstruction = 'Show a realistic 12-week natural softmaxxing transformation: improved bilateral facial symmetry, corrected mild jaw deviation, balanced eyebrows, defined lean jawline and cheekbones, reduced under-eye hollowness/dark circles, and clearer even skin tone.';
-      }
-
-      const prompt = `Edit this portrait photo strictly keeping the EXACT same person identity, ethnicity, age, hair, clothing, lighting, background, and camera angle. ${goalInstruction} Keep the result 100% photorealistic, natural, subtle, and unedited-looking. Do NOT draw any text, lines, overlays, watermarks, or labels on the image.`;
+      const prompt = document.getElementById('geminiPromptBox').value.trim() || buildGeminiPromptText();
 
       btn.disabled = true;
-      btn.textContent = '⏳ جاري التوليد عبر Gemini...';
+      btn.textContent = '⏳ جاري التوليد...';
       badge.textContent = 'جاري المعالجة...';
       badge.className = 'zone-score';
-      msgBox.innerHTML = '<span style="color:#38bdf8;">يتم الآن إرسال الصورة إلى Gemini لإنتاج النسخة المحسّنة بشكل طبيعي...</span>';
+      msgBox.innerHTML = '<span style="color:#38bdf8;">يتم الآن إرسال الصورة إلى Gemini API لإنتاج النسخة المحسّنة...</span>';
 
       try {
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -2635,7 +2784,7 @@
         const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
 
         if (!imgPart) {
-          const textReply = parts.find(p => p.text)?.text || 'لم يُرجِع النموذج صورة — جرّب تغيير النموذج أو التأكد من دعم توليد الصور في مفتاحك.';
+          const textReply = parts.find(p => p.text)?.text || 'لم يُرجِع النموذج صورة — جرّب تغيير النموذج أو التأكد من تفعيل Billing.';
           throw new Error(textReply);
         }
 
@@ -2646,16 +2795,16 @@
         document.getElementById('afterImgPreview').src = outUrl;
         document.getElementById('generatedCompareCard').classList.remove('hidden');
 
-        badge.textContent = 'تم التوليد بـ Gemini ✓';
+        badge.textContent = 'تم التوليد ✓';
         badge.className = 'zone-score good';
-        msgBox.innerHTML = '<span style="color:#6ee7b7;">✅ تم توليد صورة النتيجة بنجاح عبر Gemini AI وظهرت أسفل اللوحة للمقارنة.</span>';
+        msgBox.innerHTML = '<span style="color:#6ee7b7;">✅ تم توليد صورة النتيجة بنجاح عبر Gemini API وظهرت أسفل اللوحة للمقارنة.</span>';
       } catch (err) {
         badge.textContent = 'خطأ في التوليد';
         badge.className = 'zone-score warn';
-        msgBox.innerHTML = `<span style="color:#f87171;">❌ تعذّر التوليد بـ Gemini: ${String(err.message || err).slice(0, 180)}</span>`;
+        msgBox.innerHTML = `<span style="color:#f87171;">❌ تعذّر التوليد عبر API: ${String(err.message || err).slice(0, 180)}</span>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = '🪄 توليد الصورة الحقيقية بـ Gemini';
+        btn.textContent = 'توليد بالـ API';
       }
     }
 
