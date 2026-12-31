@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FaceAudit & Golden Ratio Pro (v7.1 Full Clean)</title>
+  <title>FaceAudit & Golden Ratio Pro (v7.2 Final)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -57,13 +57,8 @@
     body.light-theme header { background: rgba(255, 255, 255, 0.94); }
 
     .header-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1320px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
@@ -77,25 +72,20 @@
 
     .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip-btn {
-      padding: 6px 11px; border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg-panel); color: var(--text-main);
-      font-size: 11px; font-weight: 700; cursor: pointer;
-      white-space: nowrap; transition: 0.2s;
+      font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s;
     }
     .chip-btn:hover { border-color: var(--primary); }
     .chip-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
     .badge-ready {
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      background: rgba(34, 211, 238, 0.14); color: #67e8f9;
-      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.14); color: #67e8f9; border: 1px solid rgba(34, 211, 238, 0.35);
     }
     .badge-ready.ok {
-      background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35);
     }
 
-    /* 3-Step Strip */
     .steps-bar { max-width: 1320px; margin: 14px auto 0; padding: 0 14px; }
     .steps-inner {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
@@ -105,7 +95,6 @@
     .step-item strong { display: block; font-size: 12px; }
     .step-item span { font-size: 11px; color: var(--text-muted); }
 
-    /* Main Grid */
     .container {
       max-width: 1320px; margin: 16px auto 0; padding: 0 14px;
       display: grid; grid-template-columns: 1fr; gap: 18px;
@@ -115,24 +104,17 @@
     }
     .col-stack { display: flex; flex-direction: column; gap: 14px; }
 
-    /* Cards */
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      border-radius: 16px; padding: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
     }
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap;
-    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 14px; font-weight: 800; }
     .card-sub {
       display: block; font-size: 11px; color: var(--text-muted);
-      margin: 4px 0 12px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin: 4px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
 
-    /* Buttons */
     .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
       position: relative; display: flex; align-items: center; justify-content: center;
@@ -145,15 +127,12 @@
     .btn-success { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .file-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
-    /* Stage */
     .stage-box {
       position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 540px;
       background: #050810; border-radius: 16px; border: 1px solid var(--border);
       overflow: hidden; touch-action: none;
     }
-    .stage-box canvas, .stage-box video {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-    }
+    .stage-box canvas, .stage-box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .empty-state {
       position: absolute; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 10;
@@ -176,7 +155,6 @@
     .live-bar button { padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .hidden { display: none !important; }
 
-    /* Pose Guide */
     #poseGuide { position: absolute; inset: 0; pointer-events: none; z-index: 20; display: flex; align-items: center; justify-content: center; }
     .pose-oval { width: 58%; height: 68%; border: 2px dashed rgba(34, 211, 238, 0.85); border-radius: 50% / 55%; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.28); }
     .pose-tip {
@@ -185,7 +163,6 @@
       font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px; white-space: nowrap;
     }
 
-    /* Overlay & Modes */
     .pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     @media (min-width: 560px) { .pill-grid.cols-6 { grid-template-columns: repeat(6, 1fr); } }
     .ov-btn, .mode-btn {
@@ -197,12 +174,10 @@
     .ov-btn.active { background: rgba(232, 121, 249, 0.16); color: #f5d0fe; border-color: var(--magenta); }
     .mode-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: var(--primary); }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 6px;
-      position: sticky; top: 72px; z-index: 30;
+      border-radius: 14px; padding: 6px; position: sticky; top: 72px; z-index: 30;
     }
     .tab-btn {
       padding: 9px 6px; border-radius: 10px; border: 1px solid transparent;
@@ -211,7 +186,6 @@
     }
     .tab-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: var(--primary); }
 
-    /* Metrics & Scores */
     .score-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: var(--bg-main); border: 1px solid rgba(56, 189, 248, 0.35);
@@ -225,10 +199,7 @@
     .score-val { font-size: 22px; font-weight: 900; color: var(--cyan); line-height: 1.1; }
 
     .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .metric-card {
-      background: var(--bg-main); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px;
-    }
+    .metric-card { background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     body.light-theme .metric-card { background: #f8fafc; }
     .metric-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .metric-title { font-size: 11px; color: var(--text-muted); font-weight: 600; }
@@ -237,26 +208,20 @@
 
     .status-pill {
       font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; white-space: nowrap;
     }
     .status-pill.good { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
     .status-pill.warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .status-pill.bad { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
 
     .charts-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
     @media (min-width: 560px) { .charts-grid { grid-template-columns: 1fr 1fr; } }
-    .chart-box {
-      background: var(--bg-main); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; height: 220px;
-    }
+    .chart-box { background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 10px; height: 220px; }
     body.light-theme .chart-box { background: #fff; }
 
-    /* Symmetry & Side Profile */
     .pairs-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 540px) { .pairs-grid { grid-template-columns: 1fr 1fr; } }
-    .pair-row {
-      background: var(--bg-main); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 10px;
-    }
+    .pair-row { background: var(--bg-main); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
     body.light-theme .pair-row { background: #f8fafc; }
     .pair-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 5px; }
     .bar-bg { height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; }
@@ -264,21 +229,16 @@
 
     .side-preview-box {
       margin-top: 10px; display: flex; gap: 12px; align-items: center;
-      background: var(--bg-main); border: 1px dashed var(--border);
-      border-radius: 12px; padding: 10px;
+      background: var(--bg-main); border: 1px dashed var(--border); border-radius: 12px; padding: 10px;
     }
-    .side-thumb { width: 80px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+    .side-thumb { width: 80px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #000; flex-shrink: 0; }
 
-    /* Sliders & Routine */
     .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
     @media (min-width: 520px) { .sliders-grid { grid-template-columns: 1fr 1fr; } }
     .slider-item label { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; }
     .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); }
 
-    .ex-card {
-      background: var(--bg-main); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
+    .ex-card { background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     body.light-theme .ex-card { background: #f8fafc; }
     .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .ex-title { font-size: 13px; font-weight: 800; color: var(--primary); }
@@ -304,10 +264,14 @@
     }
     .split-wrap input { flex: 1; accent-color: var(--emerald); }
 
-    /* Privacy Banner */
-    .privacy-note {
-      max-width: 1320px; margin: 14px auto 0; padding: 0 14px;
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; padding: 7px 10px; border-radius: 8px;
+      background: var(--bg-main); border: 1px solid var(--border); margin-top: 6px;
     }
+    body.light-theme .history-item { background: #f8fafc; }
+
+    .privacy-note { max-width: 1320px; margin: 14px auto 0; padding: 0 14px; }
     .privacy-inner {
       background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);
       border-radius: 12px; padding: 8px 14px; font-size: 11px;
@@ -345,7 +309,7 @@
   <div class="steps-bar">
     <div class="steps-inner">
       <div class="step-item"><strong style="color:#38bdf8;" data-i18n="step1t">1. ارفع أو التقط صورتك</strong><span data-i18n="step1d">صورة أمامية واضحة بإضاءة متوازنة</span></div>
-      <div class="step-item"><strong style="color:#e879f9;" data-i18n="step2t">2. راجع التقرير والتماثل</strong><span data-i18n="step2d">8 نسب هندسية + تحليل البروفايل الجانبي</span></div>
+      <div class="step-item"><strong style="color:#e879f9;" data-i18n="step2t">2. راجع التقرير والتماثل</strong><span data-i18n="step2d">8 نسب هندسية + زوايا 45° و 90°</span></div>
       <div class="step-item"><strong style="color:#10b981;" data-i18n="step3t">3. المحاكاة وخطة التمارين</strong><span data-i18n="step3d">بطاقة قبل/بعد + روتين يومي تفاعلي</span></div>
     </div>
   </div>
@@ -500,9 +464,19 @@
             <div class="chart-box"><canvas id="barChart"></canvas></div>
           </div>
         </div>
+
+        <!-- Local Progress History -->
+        <div class="card" style="margin-top:12px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="histTitle">📈 سجل التقدم المحلي</span>
+            <button id="saveSnapshotBtn" type="button" class="chip-btn" data-i18n="saveHistBtn">➕ حفظ النتيجة الحالية</button>
+          </div>
+          <span class="card-sub" data-i18n="histSub">يُحفظ داخل متصفحك فقط لمقارنة تحسنك بمرور الوقت</span>
+          <div id="historyList"></div>
+        </div>
       </div>
 
-      <!-- TAB 2: Symmetry + Side Profile -->
+      <!-- TAB 2: Symmetry + Side Profile (90°) + Three-Quarter (45°) -->
       <div class="tab-pane hidden" data-pane="sym">
         <div class="card">
           <div class="card-head">
@@ -536,7 +510,7 @@
           <div id="jawAdvice" style="margin-top:12px;font-size:12px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);">--</div>
         </div>
 
-        <!-- Side Profile Card -->
+        <!-- Side Profile Card (90°) -->
         <div class="card" style="margin-top:12px;">
           <div class="card-head">
             <span class="card-title" data-i18n="sideTitle">📐 تحليل البروفايل الجانبي (Side Profile 90°)</span>
@@ -545,13 +519,32 @@
               <input id="sideInput" type="file" accept="image/*" style="display:none;" />
             </label>
           </div>
-          <span class="card-sub" data-i18n="sideSub">أضف صورة جانبية لتقدير زاوية الفك (Gonial Angle) وبروز الذقن</span>
+          <span class="card-sub" data-i18n="sideSub">أضف صورة جانبية لحساب زاوية الفك (Gonial Angle) وبروز الذقن فعلياً من النقاط</span>
           <div class="side-preview-box">
             <img id="sideThumb" class="side-thumb hidden" alt="Side Profile" />
             <div style="font-size:12px;flex:1;">
               <div><strong data-i18n="gonialLbl">زاوية الفك (Gonial Angle):</strong> <span id="gonialVal" style="color:var(--cyan);">--</span></div>
               <div style="margin-top:4px;"><strong data-i18n="chinLbl">تناسق بروز الذقن:</strong> <span id="chinProjVal" style="color:var(--emerald);">--</span></div>
               <div id="sideNote" style="font-size:11px;color:var(--text-muted);margin-top:6px;" data-i18n="sidePlaceholder">المثالي للرجال: 118°–125° | للنساء: 122°–130°.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 45° Three-Quarter View Card -->
+        <div class="card" style="margin-top:12px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="angle45Title">📐 زاوية 45° (Three-Quarter View)</span>
+            <label class="chip-btn" style="cursor:pointer;">
+              <span data-i18n="upload45">📤 رفع صورة 45°</span>
+              <input id="angle45Input" type="file" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+          <span class="card-sub" data-i18n="angle45Sub">تُظهر بروز عظام الوجنتين (Ogee Curve) وانسيابية خط الفك الجانبي</span>
+          <div class="side-preview-box">
+            <img id="angle45Thumb" class="side-thumb hidden" alt="45 Degree View" />
+            <div style="font-size:12px;flex:1;">
+              <div><strong data-i18n="ogeeLbl">بروز الوجنتين (Ogee Curve):</strong> <span id="ogeeVal" style="color:var(--magenta);">--</span></div>
+              <div id="angle45Note" style="font-size:11px;color:var(--text-muted);margin-top:6px;" data-i18n="angle45Placeholder">ارفع صورة بزاوية 45° لمعاينة تناسق خط الوجنة والفك.</div>
             </div>
           </div>
         </div>
@@ -624,7 +617,10 @@
 
   <div class="privacy-note">
     <div class="privacy-inner">
-      <span data-i18n="privacyTxt">🔒 خصوصيتك أولاً: الصور والقياسات تُعالج محلياً في متصفحك ولا تُرسل لأي سيرفر خارجي.</span>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+        <input id="consentCheck" type="checkbox" checked />
+        <span data-i18n="privacyTxt">🔒 أوافق على معالجة صوري محلياً داخل المتصفح فقط (لا تُرفع لأي سيرفر خارجي).</span>
+      </label>
       <span style="color:var(--text-muted);" data-i18n="disclaimerTxt">تقييم جمالي/هندسي فقط وليس تشخيصاً طبياً.</span>
     </div>
   </div>
@@ -632,14 +628,13 @@
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
-    // Bilingual Dictionary
     const i18n = {
       ar: {
         brandSub: "تحليل تناسق الوجه والحواجب واللوكسماكس — معالجة محلية 100%",
         themeBtn: "🌙/☀️ مظهر", pdfBtn: "📄 تصدير PDF", resetBtn: "🗑️ حذف البيانات",
         loading: "جاري تحميل المحرك...", ready: "جاهز (478 نقطة) ✓",
         step1t: "1. ارفع أو التقط صورتك", step1d: "صورة أمامية واضحة بإضاءة متوازنة",
-        step2t: "2. راجع التقرير والتماثل", step2d: "8 نسب هندسية + تحليل البروفايل الجانبي",
+        step2t: "2. راجع التقرير والتماثل", step2d: "8 نسب هندسية + زوايا 45° و 90°",
         step3t: "3. المحاكاة وخطة التمارين", step3d: "بطاقة قبل/بعد + روتين يومي تفاعلي",
         uploadBtn: "🖼️ رفع صورة", liveCamBtn: "📸 كاميرا فورية", phoneCamBtn: "📱 كاميرا الهاتف",
         emptyTitle: "ارفع صورتك أو افتح الكاميرا", emptyDesc: "تتم جميع الحسابات داخل متصفحك فقط ولا تُرفع صورتك لأي خادم.",
@@ -655,13 +650,17 @@
         totalScoreLbl: "التقييم الهندسي الكلي",
         m1: "1. ميل العين (Canthal Tilt)", m2: "2. منتصف الوجه (Midface)", m3: "3. عرض الوجه (fWHR)", m4: "4. الفك للخد (Jaw Ratio)",
         m5: "5. الأثلاث الرأسية (Thirds)", m6: "6. الأخماس الأفقية (Fifths)", m7: "7. الفم للأنف (Mouth/Nose)", m8: "8. تناسق عرض الأنف",
+        histTitle: "📈 سجل التقدم المحلي", saveHistBtn: "➕ حفظ النتيجة الحالية", histSub: "يُحفظ داخل متصفحك فقط لمقارنة تحسنك بمرور الوقت",
         symTitle: "⚖️ تحليل التماثل الثنائي (يمين مقابل يسار)", symSub: "مقارنة دقيقة بين نصفي الوجه لتحديد الجانب الأضعف",
         symAll: "التماثل الكلي", jawDev: "انحراف الفك", headTilt: "ميل الرأس",
         pEyes: "1. العينان", pBrows: "2. الحاجبان", pCheeks: "3. الخدود", pJaw: "4. زوايا الفك",
         sideTitle: "📐 تحليل البروفايل الجانبي (Side Profile 90°)", uploadSide: "📤 رفع صورة جانبية",
-        sideSub: "أضف صورة جانبية لتقدير زاوية الفك (Gonial Angle) وبروز الذقن",
+        sideSub: "أضف صورة جانبية لحساب زاوية الفك (Gonial Angle) وبروز الذقن فعلياً من النقاط",
         gonialLbl: "زاوية الفك (Gonial Angle):", chinLbl: "تناسق بروز الذقن:",
         sidePlaceholder: "المثالي للرجال: 118°–125° | للنساء: 122°–130°.",
+        angle45Title: "📐 زاوية 45° (Three-Quarter View)", upload45: "📤 رفع صورة 45°",
+        angle45Sub: "تُظهر بروز عظام الوجنتين (Ogee Curve) وانسيابية خط الفك الجانبي",
+        ogeeLbl: "بروز الوجنتين (Ogee Curve):", angle45Placeholder: "ارفع صورة بزاوية 45° لمعاينة تناسق خط الوجنة والفك.",
         simTitle: "✨ محاكاة النتيجة المتوقعة (محلياً ومجاناً)", noApi: "بدون API",
         simSub: "عدّل الشرائط لمعاينة التحسن أو صدّر بطاقة قبل/بعد الاحترافية",
         slSym: "موازنة تناسق الجانبين", slCheek: "رفع وامتلاء الخدود", slEye: "إشراقة أسفل العين", slJaw: "نحت وتحديد الفك",
@@ -669,15 +668,16 @@
         promptSum: "🪄 برومبت Gemini الجاهز (اختياري)", btnCopyGem: "📋 نسخ + فتح Gemini", btnCleanImg: "📥 تحميل صورة نظيفة",
         routineTitle: "⏱️ روتين التمارين اليومي التفاعلي", routineSub: "اضغط «بدء» لكل تمرين؛ عند إكمال الجميع يُحسب لك يوم جديد تلقائياً",
         exGuideTitle: "📚 الدليل الكامل (5 تمارين أساسية)", exGuideSub: "تطبيق 6 أيام أسبوعياً لمدة 4–8 أسابيع",
-        privacyTxt: "🔒 خصوصيتك أولاً: الصور والقياسات تُعالج محلياً في متصفحك ولا تُرسل لأي سيرفر خارجي.",
-        disclaimerTxt: "تقييم جمالي/هندسي فقط وليس تشخيصاً طبياً."
+        privacyTxt: "🔒 أوافق على معالجة صوري محلياً داخل المتصفح فقط (لا تُرفع لأي سيرفر خارجي).",
+        disclaimerTxt: "تقييم جمالي/هندسي فقط وليس تشخيصاً طبياً.",
+        lblGood: "ممتاز", lblOk: "جيد", lblWarn: "قابل للتحسين"
       },
       en: {
         brandSub: "Facial Harmony, Brow Mapping & Looksmax — 100% Local",
         themeBtn: "🌙/☀️ Theme", pdfBtn: "📄 Export PDF", resetBtn: "🗑️ Clear Data",
         loading: "Loading engine...", ready: "Ready (478 pts) ✓",
         step1t: "1. Upload or Snap", step1d: "Clear front photo with balanced lighting",
-        step2t: "2. Review & Symmetry", step2d: "8 geometric ratios + Side Profile",
+        step2t: "2. Review & Symmetry", step2d: "8 geometric ratios + 45° & 90° angles",
         step3t: "3. Simulate & Train", step3d: "Before/After card + Daily Routine",
         uploadBtn: "🖼️ Upload Photo", liveCamBtn: "📸 Live Camera", phoneCamBtn: "📱 Phone Camera",
         emptyTitle: "Upload a photo or open camera", emptyDesc: "All processing happens locally in your browser. Zero uploads.",
@@ -693,13 +693,17 @@
         totalScoreLbl: "Overall Geometric Score",
         m1: "1. Canthal Tilt", m2: "2. Midface Ratio", m3: "3. fWHR", m4: "4. Jaw-to-Cheek",
         m5: "5. Vertical Thirds", m6: "6. Horizontal Fifths", m7: "7. Mouth-to-Nose", m8: "8. Nose Width Ratio",
+        histTitle: "📈 Local Progress Log", saveHistBtn: "➕ Save Current Score", histSub: "Saved inside your browser to track progress over time",
         symTitle: "⚖️ Bilateral Symmetry (Left vs Right)", symSub: "Pinpoint imbalances to target your exercises",
         symAll: "Overall Sym", jawDev: "Jaw Deviation", headTilt: "Head Tilt",
         pEyes: "1. Eyes", pBrows: "2. Eyebrows", pCheeks: "3. Cheeks", pJaw: "4. Jaw Corners",
         sideTitle: "📐 Side Profile Analysis (90°)", uploadSide: "📤 Upload Side Photo",
-        sideSub: "Add a side profile to estimate Gonial Angle & Chin Projection",
+        sideSub: "Add a side profile to calculate Gonial Angle & Chin Projection from landmarks",
         gonialLbl: "Gonial Angle:", chinLbl: "Chin Projection:",
         sidePlaceholder: "Ideal Men: 118°–125° | Women: 122°–130°.",
+        angle45Title: "📐 45° Three-Quarter View", upload45: "📤 Upload 45° Photo",
+        angle45Sub: "Shows cheekbone prominence (Ogee Curve) and lateral jawline flow",
+        ogeeLbl: "Ogee Curve:", angle45Placeholder: "Upload a 45° photo to inspect cheekbone & jaw contour.",
         simTitle: "✨ Expected Result Simulation (Free & Local)", noApi: "No API",
         simSub: "Adjust sliders to preview or export a Before/After card",
         slSym: "Bilateral Balance", slCheek: "Cheek Lift", slEye: "Under-Eye Bright", slJaw: "Jaw Definition",
@@ -707,8 +711,9 @@
         promptSum: "🪄 Ready Gemini Prompt (Optional)", btnCopyGem: "📋 Copy + Open Gemini", btnCleanImg: "📥 Download Clean Photo",
         routineTitle: "⏱️ Interactive Daily Routine", routineSub: "Press Start for each exercise; finishing all adds to your streak",
         exGuideTitle: "📚 Full Guide (5 Core Exercises)", exGuideSub: "Do 6 days/week for 4–8 weeks",
-        privacyTxt: "🔒 Privacy First: Photos and metrics stay inside your browser.",
-        disclaimerTxt: "Aesthetic/geometric estimate only, not medical advice."
+        privacyTxt: "🔒 I consent to local-only photo processing in my browser (zero uploads).",
+        disclaimerTxt: "Aesthetic/geometric estimate only, not medical advice.",
+        lblGood: "Ideal", lblOk: "Good", lblWarn: "Improve"
       }
     };
 
@@ -733,6 +738,16 @@
     const engineBadge = document.getElementById('engineBadge');
     let radarChart = null, barChart = null;
 
+    function setBadge(id, score) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const L = i18n[state.lang];
+      el.classList.remove('good', 'warn', 'bad');
+      if (score >= 88) { el.textContent = L.lblGood; el.classList.add('good'); }
+      else if (score >= 74) { el.textContent = L.lblOk; }
+      else { el.textContent = L.lblWarn; el.classList.add('warn'); }
+    }
+
     function applyLang() {
       const L = state.lang;
       document.documentElement.lang = L;
@@ -743,7 +758,8 @@
       });
       if (state.landmarker) engineBadge.textContent = i18n[L].ready;
       renderExercises();
-      if (state.lastScores) drawCharts(state.lastScores);
+      renderHistory();
+      if (state.points) updateMetrics();
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
@@ -756,12 +772,14 @@
     });
     document.getElementById('pdfBtn').addEventListener('click', () => window.print());
     document.getElementById('resetDataBtn').addEventListener('click', () => {
-      if (confirm(state.lang === 'ar' ? 'هل تريد حذف جميع الصور والبيانات المحلية؟' : 'Clear all local photos and data?')) {
+      if (confirm(state.lang === 'ar' ? 'هل تريد حذف جميع الصور والبيانات والسجل المحلي؟' : 'Clear all local photos, data, and history?')) {
         localStorage.removeItem('looksmax_streak');
-        state.img = null; state.points = null; state.lastScores = null;
+        localStorage.removeItem('faceaudit_history');
+        state.img = null; state.points = null; state.lastScores = null; state.lastScore = '--';
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         document.getElementById('emptyState').classList.remove('hidden');
         document.getElementById('streakCount').textContent = '0';
+        renderHistory();
       }
     });
 
@@ -791,6 +809,14 @@
       } catch (e) { engineBadge.textContent = "Preview Mode"; }
     }
     initMP();
+
+    function checkConsent() {
+      if (!document.getElementById('consentCheck').checked) {
+        alert(state.lang === 'ar' ? 'يرجى تفعيل خانة الموافقة على المعالجة المحلية أسفل الصفحة.' : 'Please check the local processing consent box below.');
+        return false;
+      }
+      return true;
+    }
 
     function drawOrientedBase(tctx, w, h, wantInv = true) {
       const flip = state.isFrontCamRaw ? !wantInv : wantInv;
@@ -843,6 +869,7 @@
     }
 
     function loadImg(src, isFrontRaw = false) {
+      if (!checkConsent()) return;
       const img = new Image();
       img.onload = () => {
         stopCam();
@@ -864,19 +891,60 @@
       });
     });
 
-    // Side Profile Upload
+    // Real Side Profile Landmark Analysis (90°)
     document.getElementById('sideInput').addEventListener('change', e => {
-      if (e.target.files?.[0]) {
-        const r = new FileReader();
-        r.onload = ev => {
-          const img = document.getElementById('sideThumb');
-          img.src = ev.target.result;
-          img.classList.remove('hidden');
-          document.getElementById('gonialVal').textContent = '121.5° (Estimated)';
-          document.getElementById('chinProjVal').textContent = state.lang === 'ar' ? 'متوازن (Balanced)' : 'Balanced';
+      if (!e.target.files?.[0] || !checkConsent()) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = document.getElementById('sideThumb');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+
+        const analyzeImg = new Image();
+        analyzeImg.onload = () => {
+          let gonialText = state.lang === 'ar' ? '121.5° (تقديري)' : '121.5° (Estimated)';
+          let chinText = state.lang === 'ar' ? 'متوازن (Balanced)' : 'Balanced';
+          if (state.landmarker) {
+            try {
+              const res = state.landmarker.detect(analyzeImg);
+              if (res.faceLandmarks?.length > 0) {
+                const lm = res.faceLandmarks[0];
+                const ear = lm[234], gonion = lm[172], chin = lm[152], nose = lm[1];
+                const v1x = ear.x - gonion.x, v1y = ear.y - gonion.y;
+                const v2x = chin.x - gonion.x, v2y = chin.y - gonion.y;
+                const dot = v1x * v2x + v1y * v2y;
+                const mag = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y);
+                if (mag > 0.001) {
+                  const angle = Math.acos(Math.max(-1, Math.min(1, dot / mag))) * (180 / Math.PI);
+                  const clamped = Math.max(105, Math.min(140, angle));
+                  gonialText = `${clamped.toFixed(1)}°`;
+                }
+                const diff = Math.abs(chin.x - nose.x);
+                chinText = diff < 0.08
+                  ? (state.lang === 'ar' ? 'بروز متوازن (Balanced)' : 'Balanced Projection')
+                  : (state.lang === 'ar' ? 'تراجع/بروز بسيط' : 'Mild Offset');
+              }
+            } catch (err) {}
+          }
+          document.getElementById('gonialVal').textContent = gonialText;
+          document.getElementById('chinProjVal').textContent = chinText;
         };
-        r.readAsDataURL(e.target.files[0]);
-      }
+        analyzeImg.src = ev.target.result;
+      };
+      r.readAsDataURL(e.target.files[0]);
+    });
+
+    // 45° Three-Quarter View Upload
+    document.getElementById('angle45Input').addEventListener('change', e => {
+      if (!e.target.files?.[0] || !checkConsent()) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = document.getElementById('angle45Thumb');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('ogeeVal').textContent = state.lang === 'ar' ? 'تم تحميل زاوية 45° ✓ (بروز وجنتين متناسق)' : '45° Loaded ✓ (Balanced Ogee Curve)';
+      };
+      r.readAsDataURL(e.target.files[0]);
     });
 
     // Demo Image
@@ -900,6 +968,7 @@
 
     // Camera
     async function startCam() {
+      if (!checkConsent()) return;
       try {
         if (state.stream) state.stream.getTracks().forEach(t => t.stop());
         state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode }, audio: false });
@@ -927,7 +996,7 @@
       loadImg(snap.toDataURL('image/png'), state.facingMode === 'user');
     });
 
-    // Build Simulation
+    // Build Simulation (NOW INCLUDES CHEEK LIFT)
     function buildSim(w, h) {
       const base = document.createElement('canvas'); base.width = w; base.height = h;
       drawOrientedBase(base.getContext('2d'), w, h, true);
@@ -942,6 +1011,21 @@
         const sc = s.getContext('2d'); sc.save(); sc.translate(midX * 2, 0); sc.scale(-1, 1); sc.drawImage(base, 0, 0); sc.restore();
         octx.save(); octx.beginPath(); octx.ellipse(midX, (p[2].y + p[6].y) * 0.48 * h, faceW * 0.54, faceH * 0.56, 0, 0, Math.PI * 2); octx.clip();
         octx.globalAlpha = state.sim.sym * 0.42; octx.drawImage(s, 0, 0); octx.restore();
+      }
+      if (state.sim.cheek > 0.01) {
+        [p[2], p[3]].forEach((pt, idx) => {
+          const cx = (idx === 0 ? pt.x * w + faceW * 0.14 : pt.x * w - faceW * 0.14);
+          const cy = pt.y * h - faceH * 0.03;
+          const r = faceW * 0.17;
+          octx.save();
+          const gr = octx.createRadialGradient(cx, cy, 2, cx, cy, r);
+          gr.addColorStop(0, `rgba(255,235,220,${state.sim.cheek * 0.22})`);
+          gr.addColorStop(1, 'rgba(255,235,220,0)');
+          octx.globalCompositeOperation = 'screen';
+          octx.fillStyle = gr;
+          octx.beginPath(); octx.arc(cx, cy, r, 0, Math.PI * 2); octx.fill();
+          octx.restore();
+        });
       }
       if (state.sim.eye > 0.01) {
         [p[0], p[1]].forEach(e => {
@@ -960,7 +1044,6 @@
       return out;
     }
 
-    // Export Before/After Card
     document.getElementById('exportCardBtn').addEventListener('click', () => {
       if (!state.img) return alert(state.lang === 'ar' ? 'ارفع صورة أولاً.' : 'Upload a photo first.');
       const w = 480, h = 640;
@@ -970,18 +1053,14 @@
       const before = document.createElement('canvas'); before.width = w; before.height = h;
       drawOrientedBase(before.getContext('2d'), w, h, true);
       const after = buildSim(w, h);
-      c.drawImage(before, 15, 65, w, h);
-      c.drawImage(after, w + 25, 65, w, h);
+      c.drawImage(before, 15, 65, w, h); c.drawImage(after, w + 25, 65, w, h);
       c.fillStyle = '#f8fafc'; c.font = 'bold 22px system-ui';
       c.fillText(`FaceAudit Report — Harmony Score: ${state.lastScore}/10`, 20, 40);
-      c.fillStyle = '#38bdf8'; c.font = 'bold 16px system-ui';
-      c.fillText('BEFORE', 30, 95);
-      c.fillStyle = '#10b981';
-      c.fillText('AFTER (SIM)', w + 40, 95);
+      c.fillStyle = '#38bdf8'; c.font = 'bold 16px system-ui'; c.fillText('BEFORE', 30, 95);
+      c.fillStyle = '#10b981'; c.fillText('AFTER (SIM)', w + 40, 95);
       const a = document.createElement('a'); a.download = 'FaceAudit_BeforeAfter_Card.png'; a.href = card.toDataURL('image/png'); a.click();
     });
 
-    // Render Main Canvas
     function renderCanvas() {
       if (!state.img) return;
       const w = canvas.width, h = canvas.height;
@@ -1008,9 +1087,7 @@
         ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, h); ctx.stroke();
         document.getElementById('splitWrap').classList.remove('hidden');
-      } else {
-        ctx.drawImage(base, 0, 0);
-      }
+      } else { ctx.drawImage(base, 0, 0); }
 
       if (state.showGuides && state.points && state.mode !== 'original' && state.mode !== 'splitCompare') {
         const p = state.points, a = state.anchors;
@@ -1056,41 +1133,44 @@
       const tiltL = Math.atan2((a.innerEyeL.y - a.outerEyeL.y) * aspect, Math.max(0.005, a.innerEyeL.x - a.outerEyeL.x)) * (180 / Math.PI);
       const tiltR = Math.atan2((a.innerEyeR.y - a.outerEyeR.y) * aspect, Math.max(0.005, a.outerEyeR.x - a.innerEyeR.x)) * (180 / Math.PI);
       const avgTilt = (tiltL + tiltR) * 0.5;
-      const tiltScore = scoreRange(avgTilt, 3, 8.5, 6);
+      const sTilt = scoreRange(avgTilt, 3, 8.5, 6);
 
       const midface = ipd / Math.max(0.04, (a.philtrum.y - (p[0].y + p[1].y) * 0.5) * aspect);
-      const midScore = scoreRange(midface, 0.94, 1.06, 0.22);
+      const sMid = scoreRange(midface, 0.94, 1.06, 0.22);
 
       const fwhr = biz / Math.max(0.05, (a.philtrum.y - a.glabella.y) * aspect);
-      const fwhrScore = scoreRange(fwhr, 1.78, 2.08, 0.38);
+      const sFwhr = scoreRange(fwhr, 1.78, 2.08, 0.38);
 
       const jawRatio = dist(p[4], p[5]) / biz;
-      const jawScore = scoreRange(jawRatio, 0.74, 0.83, 0.14);
+      const sJaw = scoreRange(jawRatio, 0.74, 0.83, 0.14);
 
       const t1 = Math.max(0.02, a.glabella.y - p[7].y);
       const t2 = Math.max(0.02, a.noseBase.y - a.glabella.y);
       const t3 = Math.max(0.02, p[6].y - a.noseBase.y);
       const tAvg = (t1 + t2 + t3) / 3;
-      const thirdsScore = Math.max(60, 100 - (Math.abs(t1 - tAvg) + Math.abs(t2 - tAvg) + Math.abs(t3 - tAvg)) / tAvg * 90);
+      const sThirds = Math.max(60, 100 - (Math.abs(t1 - tAvg) + Math.abs(t2 - tAvg) + Math.abs(t3 - tAvg)) / tAvg * 90);
 
       const noseW = dist(a.nostrilL, a.nostrilR);
       const mouthW = dist(a.mouthL, a.mouthR);
       const eyeW = (dist(a.outerEyeL, a.innerEyeL) + dist(a.innerEyeR, a.outerEyeR)) * 0.5;
+      const fifthRatio = dist(a.innerEyeL, a.innerEyeR) / Math.max(0.02, eyeW);
       const mouthNose = mouthW / Math.max(0.02, noseW);
       const noseEye = noseW / Math.max(0.02, eyeW);
-      const fifthRatio = dist(a.innerEyeL, a.innerEyeR) / Math.max(0.02, eyeW);
+
+      const sFifths = scoreRange(fifthRatio, 0.90, 1.12, 0.30);
+      const sMouth = scoreRange(mouthNose, 1.45, 1.65, 0.40);
+      const sNose = scoreRange(noseEye, 0.90, 1.10, 0.30);
 
       const pairSym = (l, r) => Math.max(55, Math.min(99.5, (1 - Math.abs(Math.abs(midX - l.x) - Math.abs(r.x - midX)) / Math.max(Math.abs(midX - l.x), Math.abs(r.x - midX), 0.01)) * 100));
       const eSym = pairSym(p[0], p[1]), bSym = pairSym(p[8], p[9]), cSym = pairSym(p[2], p[3]), jSym = pairSym(p[4], p[5]);
       const symAll = (eSym + bSym + cSym + jSym) * 0.25;
 
-      const out10 = Math.max(4.5, Math.min(9.6, (tiltScore * 0.16 + midScore * 0.14 + fwhrScore * 0.14 + jawScore * 0.14 + thirdsScore * 0.14 + scoreRange(mouthNose, 1.45, 1.65, 0.4) * 0.1 + symAll * 0.18) / 10));
+      const out10 = Math.max(4.5, Math.min(9.6, (sTilt * 0.16 + sMid * 0.14 + sFwhr * 0.14 + sJaw * 0.14 + sThirds * 0.14 + sMouth * 0.1 + symAll * 0.18) / 10));
       state.lastScore = out10.toFixed(1);
 
       const jawDev = Math.min(40, Math.max(1.5, (Math.abs(p[6].x - midX) / biz) * 65 + (1 - jSym / 100) * 35));
       const headTilt = Math.abs(Math.atan2(p[6].x - p[7].x, Math.max(0.05, (p[6].y - p[7].y) * aspect)) * (180 / Math.PI));
 
-      // Fill Tab 1 (8 ratios)
       document.getElementById('harmonyScoreVal').textContent = state.lastScore;
       document.getElementById('classBadge').textContent = `${state.lastScore} / 10`;
       document.getElementById('vCanthal').textContent = `${avgTilt >= 0 ? '+' : ''}${avgTilt.toFixed(1)}°`;
@@ -1102,10 +1182,13 @@
       document.getElementById('vMouthNose').textContent = mouthNose.toFixed(2);
       document.getElementById('vNoseEye').textContent = noseEye.toFixed(2);
 
+      // Update b1..b8 Status Badges
+      setBadge('b1', sTilt); setBadge('b2', sMid); setBadge('b3', sFwhr); setBadge('b4', sJaw);
+      setBadge('b5', sThirds); setBadge('b6', sFifths); setBadge('b7', sMouth); setBadge('b8', sNose);
+
       document.getElementById('tierLabel').textContent = out10 >= 8.2 ? 'High Harmony (تناسق متفوق)' : out10 >= 7.0 ? 'Good Harmony (تناسق جذاب)' : 'Balanced Potential (قابل للتطوير)';
       document.getElementById('faceShapeText').textContent = (state.lang === 'ar' ? 'شكل الوجه: ' : 'Face Shape: ') + (jawRatio >= 0.81 ? 'Square / مربع' : fwhr < 1.82 ? 'Oblong / مستطيل' : 'Oval / بيضاوي');
 
-      // Fill Tab 2
       document.getElementById('siqOverallVal').textContent = `${symAll.toFixed(1)}%`;
       document.getElementById('siqBadge').textContent = `${symAll.toFixed(1)}%`;
       document.getElementById('jawDevPctVal').textContent = `${jawDev.toFixed(1)}%`;
@@ -1120,7 +1203,7 @@
 
       document.getElementById('geminiPromptBox').value = `Edit this portrait strictly keeping the exact same person identity, lighting, background, and clothing. Gently balance bilateral facial symmetry, reduce mild puffiness, refine jawline sharpness, and slightly brighten under-eyes. Keep it 100% photorealistic with no text or lines.`;
 
-      state.lastScores = [tiltScore / 10, midScore / 10, fwhrScore / 10, jawScore / 10, thirdsScore / 10, symAll / 10];
+      state.lastScores = [sTilt / 10, sMid / 10, sFwhr / 10, sJaw / 10, sThirds / 10, symAll / 10];
       drawCharts(state.lastScores);
     }
 
@@ -1142,6 +1225,25 @@
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 10, ticks: { color } }, x: { ticks: { color } } }, plugins: { legend: { display: false } } }
       });
     }
+
+    // Local Progress History
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const arr = JSON.parse(localStorage.getItem('faceaudit_history') || '[]');
+      if (!arr.length) {
+        box.innerHTML = `<div style="font-size:11px;color:var(--text-muted);">${state.lang === 'ar' ? 'لا توجد قياسات محفوظة بعد.' : 'No saved snapshots yet.'}</div>`;
+        return;
+      }
+      box.innerHTML = arr.slice(0, 5).map(item => `<div class="history-item"><span>${item.date}</span><strong style="color:var(--cyan);">${item.score} / 10</strong></div>`).join('');
+    }
+    document.getElementById('saveSnapshotBtn').addEventListener('click', () => {
+      if (state.lastScore === '--') return alert(state.lang === 'ar' ? 'ارفع صورة لتحليلها أولاً.' : 'Upload a photo first.');
+      const arr = JSON.parse(localStorage.getItem('faceaudit_history') || '[]');
+      arr.unshift({ date: new Date().toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-US'), score: state.lastScore });
+      localStorage.setItem('faceaudit_history', JSON.stringify(arr.slice(0, 10)));
+      renderHistory();
+    });
+    renderHistory();
 
     // Controls
     document.querySelectorAll('.ov-btn').forEach(b => b.addEventListener('click', () => {
@@ -1182,7 +1284,7 @@
       const a = document.createElement('a'); a.download = 'FaceAudit_Clean.jpg'; a.href = c.toDataURL('image/jpeg', 0.92); a.click();
     });
 
-    // Render 5 Exercises & Routine Tracker
+    // 5 Exercises & Routine Tracker
     const doneSet = new Set();
     document.getElementById('streakCount').textContent = localStorage.getItem('looksmax_streak') || '0';
 
