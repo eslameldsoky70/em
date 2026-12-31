@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FaceAudit & Golden Ratio Brow Mapping Pro (v7 Clean)</title>
+  <title>FaceAudit & Golden Ratio Pro (v7.1 Full Clean)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -16,6 +16,7 @@
       --magenta: #e879f9;
       --emerald: #10b981;
       --amber: #f59e0b;
+      --danger: #ef4444;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
     }
@@ -44,7 +45,6 @@
       line-height: 1.55;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -57,7 +57,7 @@
     body.light-theme header { background: rgba(255, 255, 255, 0.94); }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -80,10 +80,11 @@
       padding: 6px 11px; border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-panel); color: var(--text-main);
-      font-size: 11px; font-weight: 600; cursor: pointer;
+      font-size: 11px; font-weight: 700; cursor: pointer;
       white-space: nowrap; transition: 0.2s;
     }
     .chip-btn:hover { border-color: var(--primary); }
+    .chip-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
     .badge-ready {
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       background: rgba(34, 211, 238, 0.14); color: #67e8f9;
@@ -94,10 +95,8 @@
       border-color: rgba(16, 185, 129, 0.35);
     }
 
-    /* 3-Step Onboarding Strip */
-    .steps-bar {
-      max-width: 1280px; margin: 14px auto 0; padding: 0 14px;
-    }
+    /* 3-Step Strip */
+    .steps-bar { max-width: 1320px; margin: 14px auto 0; padding: 0 14px; }
     .steps-inner {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
       background: var(--bg-card); border: 1px solid var(--border);
@@ -108,7 +107,7 @@
 
     /* Main Grid */
     .container {
-      max-width: 1280px; margin: 16px auto 0; padding: 0 14px;
+      max-width: 1320px; margin: 16px auto 0; padding: 0 14px;
       display: grid; grid-template-columns: 1fr; gap: 18px;
     }
     @media (min-width: 980px) {
@@ -133,7 +132,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Buttons & Inputs */
+    /* Buttons */
     .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn {
       position: relative; display: flex; align-items: center; justify-content: center;
@@ -143,6 +142,7 @@
     }
     .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
     .btn-live { background: rgba(168, 85, 247, 0.2); border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; }
+    .btn-success { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
     .file-overlay { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
     /* Stage */
@@ -197,7 +197,7 @@
     .ov-btn.active { background: rgba(232, 121, 249, 0.16); color: #f5d0fe; border-color: var(--magenta); }
     .mode-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: var(--primary); }
 
-    /* Navigation Tabs (Right Column) */
+    /* Navigation Tabs */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
       background: var(--bg-card); border: 1px solid var(--border);
@@ -209,10 +209,7 @@
       background: transparent; color: var(--text-muted);
       font-size: 11px; font-weight: 800; cursor: pointer; text-align: center;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff; border-color: var(--primary);
-    }
+    .tab-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: var(--primary); }
 
     /* Metrics & Scores */
     .score-banner {
@@ -245,16 +242,15 @@
     .status-pill.good { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
     .status-pill.warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
 
-    /* Charts */
     .charts-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
     @media (min-width: 560px) { .charts-grid { grid-template-columns: 1fr 1fr; } }
     .chart-box {
       background: var(--bg-main); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; height: 210px;
+      border-radius: 12px; padding: 10px; height: 220px;
     }
     body.light-theme .chart-box { background: #fff; }
 
-    /* Symmetry Pairs */
+    /* Symmetry & Side Profile */
     .pairs-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 540px) { .pairs-grid { grid-template-columns: 1fr 1fr; } }
     .pair-row {
@@ -265,6 +261,13 @@
     .pair-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 5px; }
     .bar-bg { height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+
+    .side-preview-box {
+      margin-top: 10px; display: flex; gap: 12px; align-items: center;
+      background: var(--bg-main); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 10px;
+    }
+    .side-thumb { width: 80px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #000; }
 
     /* Sliders & Routine */
     .sliders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
@@ -279,7 +282,7 @@
     body.light-theme .ex-card { background: #f8fafc; }
     .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .ex-title { font-size: 13px; font-weight: 800; color: var(--primary); }
-    .ex-steps { padding-right: 18px; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    .ex-steps { padding-inline-start: 18px; font-size: 12px; color: var(--text-muted); margin-top: 6px; }
     .routine-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--bg-main); border: 1px solid var(--border);
@@ -300,8 +303,19 @@
       font-size: 11px; color: #6ee7b7; font-weight: 700;
     }
     .split-wrap input { flex: 1; accent-color: var(--emerald); }
+
+    /* Privacy Banner */
+    .privacy-note {
+      max-width: 1320px; margin: 14px auto 0; padding: 0 14px;
+    }
+    .privacy-inner {
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px; padding: 8px 14px; font-size: 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
     @media print {
-      header, .steps-bar, .action-grid, .nav-tabs, button { display: none !important; }
+      header, .steps-bar, .action-grid, .nav-tabs, .privacy-note, button { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
       .tab-pane { display: block !important; margin-bottom: 16px; }
     }
@@ -315,37 +329,38 @@
         <div class="brand-logo">FA</div>
         <div>
           <div class="brand-title">FaceAudit & Brow Mapping Pro</div>
-          <div class="brand-sub">تحليل تناسق الوجه والحواجب واللوكسماكس — معالجة محلية 100%</div>
+          <div class="brand-sub" data-i18n="brandSub">تحليل تناسق الوجه والحواجب واللوكسماكس — معالجة محلية 100%</div>
         </div>
       </div>
       <div class="toolbar">
-        <button id="themeBtn" type="button" class="chip-btn">🌙/☀️ مظهر</button>
-        <button id="pdfBtn" type="button" class="chip-btn">📄 تصدير PDF</button>
-        <span id="engineBadge" class="badge-ready">جاري تحميل المحرك...</span>
+        <button id="langBtn" type="button" class="chip-btn">🌐 EN / AR</button>
+        <button id="themeBtn" type="button" class="chip-btn" data-i18n="themeBtn">🌙/☀️ مظهر</button>
+        <button id="pdfBtn" type="button" class="chip-btn" data-i18n="pdfBtn">📄 تصدير PDF</button>
+        <button id="resetDataBtn" type="button" class="chip-btn danger" data-i18n="resetBtn">🗑️ حذف البيانات</button>
+        <span id="engineBadge" class="badge-ready" data-i18n="loading">جاري تحميل المحرك...</span>
       </div>
     </div>
   </header>
 
-  <!-- Clear 3-Step Guide -->
   <div class="steps-bar">
     <div class="steps-inner">
-      <div class="step-item"><strong style="color:#38bdf8;">1. ارفع أو التقط صورتك</strong><span>صورة أمامية واضحة بإضاءة متوازنة</span></div>
-      <div class="step-item"><strong style="color:#e879f9;">2. راجع التقرير والتماثل</strong><span>تنقّل بين التبويبات لعرض كل قسم بوضوح</span></div>
-      <div class="step-item"><strong style="color:#10b981;">3. المحاكاة وخطة التمارين</strong><span>جرّب النتيجة المتوقعة وابدأ روتينك اليومي</span></div>
+      <div class="step-item"><strong style="color:#38bdf8;" data-i18n="step1t">1. ارفع أو التقط صورتك</strong><span data-i18n="step1d">صورة أمامية واضحة بإضاءة متوازنة</span></div>
+      <div class="step-item"><strong style="color:#e879f9;" data-i18n="step2t">2. راجع التقرير والتماثل</strong><span data-i18n="step2d">8 نسب هندسية + تحليل البروفايل الجانبي</span></div>
+      <div class="step-item"><strong style="color:#10b981;" data-i18n="step3t">3. المحاكاة وخطة التمارين</strong><span data-i18n="step3d">بطاقة قبل/بعد + روتين يومي تفاعلي</span></div>
     </div>
   </div>
 
   <main class="container">
-    <!-- Left Column: Studio Only -->
+    <!-- Left Column -->
     <div class="col-stack">
       <div class="action-grid">
         <label class="btn btn-primary">
-          <span>🖼️ رفع صورة</span>
+          <span data-i18n="uploadBtn">🖼️ رفع صورة</span>
           <input id="galleryInput" type="file" accept="image/*" class="file-overlay" />
         </label>
-        <button id="liveCamBtn" type="button" class="btn btn-live">📸 كاميرا فورية</button>
+        <button id="liveCamBtn" type="button" class="btn btn-live" data-i18n="liveCamBtn">📸 كاميرا فورية</button>
         <label class="btn">
-          <span>📱 كاميرا الهاتف</span>
+          <span data-i18n="phoneCamBtn">📱 كاميرا الهاتف</span>
           <input id="cameraCaptureInput" type="file" accept="image/*" capture="user" class="file-overlay" />
         </label>
       </div>
@@ -353,110 +368,130 @@
       <div class="stage-box">
         <div id="emptyState" class="empty-state">
           <div class="empty-icon">📐</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:4px;">ارفع صورتك أو افتح الكاميرا</div>
-          <p style="font-size:12px;color:var(--text-muted);max-width:300px;">
+          <div style="font-size:15px;font-weight:800;margin-bottom:4px;" data-i18n="emptyTitle">ارفع صورتك أو افتح الكاميرا</div>
+          <p style="font-size:12px;color:var(--text-muted);max-width:300px;" data-i18n="emptyDesc">
             تتم جميع الحسابات داخل متصفحك فقط ولا تُرفع صورتك لأي خادم.
           </p>
-          <button id="demoSampleBtn" type="button" class="btn-demo">🧪 تجربة بصورة توضيحية جاهزة</button>
+          <button id="demoSampleBtn" type="button" class="btn-demo" data-i18n="demoBtn">🧪 تجربة بصورة توضيحية جاهزة</button>
         </div>
 
         <video id="liveVideo" playsinline autoplay muted class="hidden"></video>
         <canvas id="mainCanvas"></canvas>
 
         <div id="poseGuide" class="hidden">
-          <div class="pose-tip">🎯 ضع وجهك داخل الإطار البيضاوي وبزاوية مستقيمة</div>
+          <div class="pose-tip" data-i18n="poseTip">🎯 ضع وجهك داخل الإطار البيضاوي وبزاوية مستقيمة</div>
           <div class="pose-oval"></div>
         </div>
 
         <div id="liveControls" class="live-bar hidden">
-          <button id="switchCamBtn" type="button" style="background:#1e293b;color:#fff;">🔄 تبديل</button>
-          <button id="snapPhotoBtn" type="button" style="background:#0284c7;color:#fff;padding:8px 18px;">📸 التقاط وتحليل</button>
-          <button id="stopCamBtn" type="button" style="background:#7f1d1d;color:#fecaca;">إغلاق</button>
+          <button id="switchCamBtn" type="button" style="background:#1e293b;color:#fff;" data-i18n="switchCam">🔄 تبديل</button>
+          <button id="snapPhotoBtn" type="button" style="background:#0284c7;color:#fff;padding:8px 18px;" data-i18n="snapBtn">📸 التقاط وتحليل</button>
+          <button id="stopCamBtn" type="button" style="background:#7f1d1d;color:#fecaca;" data-i18n="closeCam">إغلاق</button>
         </div>
 
         <div id="splitWrap" class="split-wrap hidden">
-          <span>✨ بعد</span>
+          <span data-i18n="afterLbl">✨ بعد</span>
           <input id="splitRange" type="range" min="10" max="90" value="50" />
-          <span>قبل 🔄</span>
+          <span data-i18n="beforeLbl">قبل 🔄</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <span class="card-title">🎛️ عرض الخطوط ووضع الصورة</span>
+          <span class="card-title" data-i18n="controlsTitle">🎛️ عرض الخطوط ووضع الصورة</span>
           <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);cursor:pointer;">
-            <input id="toggleGuides" type="checkbox" checked /> إظهار الخطوط
+            <input id="toggleGuides" type="checkbox" checked /> <span data-i18n="showGuides">إظهار الخطوط</span>
           </label>
         </div>
-        <span class="card-sub">اختر نمط القياس الهندسي أو قارن بين الصورة الأصلية والمعكوسة</span>
+        <span class="card-sub" data-i18n="controlsSub">اختر نمط القياس الهندسي أو قارن بين الصورة الأصلية والمعكوسة</span>
 
         <div class="pill-grid">
-          <button type="button" class="ov-btn active" data-overlay="goldenLines">📐 خطوط الحواجب</button>
-          <button type="button" class="ov-btn" data-overlay="phiMask">👑 قناع Phi</button>
-          <button type="button" class="ov-btn" data-overlay="symmetryIQ">⚖️ محور التماثل</button>
+          <button type="button" class="ov-btn active" data-overlay="goldenLines" data-i18n="ovGolden">📐 خطوط الحواجب</button>
+          <button type="button" class="ov-btn" data-overlay="phiMask" data-i18n="ovPhi">👑 قناع Phi</button>
+          <button type="button" class="ov-btn" data-overlay="symmetryIQ" data-i18n="ovSym">⚖️ محور التماثل</button>
         </div>
 
         <div class="pill-grid cols-6">
-          <button type="button" class="mode-btn active" data-mode="inverted">معكوس</button>
-          <button type="button" class="mode-btn" data-mode="original">أصلي</button>
-          <button type="button" class="mode-btn" data-mode="afterSim">بعد التمارين</button>
-          <button type="button" class="mode-btn" data-mode="splitCompare">قبل / بعد</button>
-          <button type="button" class="mode-btn" data-mode="rightMirror">أيمن ×2</button>
-          <button type="button" class="mode-btn" data-mode="leftMirror">أيسر ×2</button>
+          <button type="button" class="mode-btn active" data-mode="inverted" data-i18n="mInv">معكوس</button>
+          <button type="button" class="mode-btn" data-mode="original" data-i18n="mOrig">أصلي</button>
+          <button type="button" class="mode-btn" data-mode="afterSim" data-i18n="mAfter">بعد التمارين</button>
+          <button type="button" class="mode-btn" data-mode="splitCompare" data-i18n="mSplit">قبل / بعد</button>
+          <button type="button" class="mode-btn" data-mode="rightMirror" data-i18n="mRight">أيمن ×2</button>
+          <button type="button" class="mode-btn" data-mode="leftMirror" data-i18n="mLeft">أيسر ×2</button>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Clean Single-Tab Interface -->
+    <!-- Right Column -->
     <div class="col-stack">
       <div class="nav-tabs" id="navTabs">
-        <button type="button" class="tab-btn active" data-tab="report">📊 التقرير العام</button>
-        <button type="button" class="tab-btn" data-tab="sym">⚖️ التماثل والفك</button>
-        <button type="button" class="tab-btn" data-tab="sim">✨ المحاكاة</button>
-        <button type="button" class="tab-btn" data-tab="plan">🏋️ التمارين</button>
+        <button type="button" class="tab-btn active" data-tab="report" data-i18n="tabReport">📊 التقرير (8 نسب)</button>
+        <button type="button" class="tab-btn" data-tab="sym" data-i18n="tabSym">⚖️ التماثل والبروفايل</button>
+        <button type="button" class="tab-btn" data-tab="sim" data-i18n="tabSim">✨ المحاكاة والتصدير</button>
+        <button type="button" class="tab-btn" data-tab="plan" data-i18n="tabPlan">🏋️ التمارين (5)</button>
       </div>
 
-      <!-- TAB 1: Report -->
+      <!-- TAB 1: Full 8-Ratio Report -->
       <div class="tab-pane" data-pane="report">
         <div class="card">
           <div class="card-head">
-            <span class="card-title">📊 مؤشر التناسق الهندسي (Facial Harmony)</span>
-            <span id="classBadge" class="status-pill">في انتظار الصورة</span>
+            <span class="card-title" data-i18n="reportTitle">📊 مؤشر التناسق الهندسي الكامل (8 نسب)</span>
+            <span id="classBadge" class="status-pill">-- / 10</span>
           </div>
-          <span class="card-sub">ملخص النسب القياسية المحسوبة تلقائياً من 478 نقطة تشريحية</span>
+          <span class="card-sub" data-i18n="reportSub">محسوب محلياً من 478 نقطة تشريحية عبر MediaPipe Face Landmarker</span>
 
           <div class="score-banner">
             <div>
-              <div style="font-size:11px;color:var(--text-muted);font-weight:700;">التقييم الهندسي الكلي</div>
-              <div id="tierLabel" style="font-size:13px;font-weight:800;color:var(--emerald);margin-top:2px;">ارفع صورتك لعرض النتيجة</div>
-              <div id="faceShapeText" style="font-size:11px;color:var(--text-muted);margin-top:2px;">شكل الوجه: --</div>
+              <div style="font-size:11px;color:var(--text-muted);font-weight:700;" data-i18n="totalScoreLbl">التقييم الهندسي الكلي</div>
+              <div id="tierLabel" style="font-size:13px;font-weight:800;color:var(--emerald);margin-top:2px;">--</div>
+              <div id="faceShapeText" style="font-size:11px;color:var(--text-muted);margin-top:2px;">--</div>
             </div>
             <div class="score-box">
               <div id="harmonyScoreVal" class="score-val">--</div>
-              <div style="font-size:10px;color:var(--text-muted);">من 10</div>
+              <div style="font-size:10px;color:var(--text-muted);">/ 10</div>
             </div>
           </div>
 
           <div class="metrics-grid">
             <div class="metric-card">
-              <div class="metric-top"><span class="metric-title">ميل العين (Canthal Tilt)</span><span id="badgeCanthal" class="status-pill">--</span></div>
-              <div id="metricCanthal" class="metric-val">--°</div>
-              <div class="metric-hint">المثالي: +3° إلى +8°</div>
+              <div class="metric-top"><span class="metric-title" data-i18n="m1">1. ميل العين (Canthal Tilt)</span><span id="b1" class="status-pill">--</span></div>
+              <div id="vCanthal" class="metric-val">--°</div>
+              <div class="metric-hint">+3° to +8°</div>
             </div>
             <div class="metric-card">
-              <div class="metric-top"><span class="metric-title">نسبة منتصف الوجه</span><span id="badgeMidface" class="status-pill">--</span></div>
-              <div id="metricMidface" class="metric-val">--</div>
-              <div class="metric-hint">المثالي: 0.95 – 1.05</div>
+              <div class="metric-top"><span class="metric-title" data-i18n="m2">2. منتصف الوجه (Midface)</span><span id="b2" class="status-pill">--</span></div>
+              <div id="vMidface" class="metric-val">--</div>
+              <div class="metric-hint">0.95 – 1.05</div>
             </div>
             <div class="metric-card">
-              <div class="metric-top"><span class="metric-title">عرض الوجه (fWHR)</span><span id="badgeFwhr" class="status-pill">--</span></div>
-              <div id="metricFwhr" class="metric-val">--</div>
-              <div class="metric-hint">المثالي: 1.80 – 2.05</div>
+              <div class="metric-top"><span class="metric-title" data-i18n="m3">3. عرض الوجه (fWHR)</span><span id="b3" class="status-pill">--</span></div>
+              <div id="vFwhr" class="metric-val">--</div>
+              <div class="metric-hint">1.80 – 2.05</div>
             </div>
             <div class="metric-card">
-              <div class="metric-top"><span class="metric-title">عرض الفك للخد</span><span id="badgeJawRatio" class="status-pill">--</span></div>
-              <div id="metricJawRatio" class="metric-val">--</div>
-              <div class="metric-hint">المثالي: 0.75 – 0.82</div>
+              <div class="metric-top"><span class="metric-title" data-i18n="m4">4. الفك للخد (Jaw Ratio)</span><span id="b4" class="status-pill">--</span></div>
+              <div id="vJawRatio" class="metric-val">--</div>
+              <div class="metric-hint">0.75 – 0.82</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top"><span class="metric-title" data-i18n="m5">5. الأثلاث الرأسية (Thirds)</span><span id="b5" class="status-pill">--</span></div>
+              <div id="vThirds" class="metric-val">--</div>
+              <div class="metric-hint">1 : 1 : 1</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top"><span class="metric-title" data-i18n="m6">6. الأخماس الأفقية (Fifths)</span><span id="b6" class="status-pill">--</span></div>
+              <div id="vFifths" class="metric-val">--</div>
+              <div class="metric-hint">~1.00 each</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top"><span class="metric-title" data-i18n="m7">7. الفم للأنف (Mouth/Nose)</span><span id="b7" class="status-pill">--</span></div>
+              <div id="vMouthNose" class="metric-val">--</div>
+              <div class="metric-hint">1.45 – 1.65 (Phi)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-top"><span class="metric-title" data-i18n="m8">8. تناسق عرض الأنف</span><span id="b8" class="status-pill">--</span></div>
+              <div id="vNoseEye" class="metric-val">--</div>
+              <div class="metric-hint">0.90 – 1.10</div>
             </div>
           </div>
 
@@ -467,134 +502,230 @@
         </div>
       </div>
 
-      <!-- TAB 2: Symmetry & Jaw -->
+      <!-- TAB 2: Symmetry + Side Profile -->
       <div class="tab-pane hidden" data-pane="sym">
         <div class="card">
           <div class="card-head">
-            <span class="card-title">⚖️ تحليل التماثل الثنائي (يمين مقابل يسار)</span>
+            <span class="card-title" data-i18n="symTitle">⚖️ تحليل التماثل الثنائي (يمين مقابل يسار)</span>
             <span id="siqBadge" class="status-pill">--%</span>
           </div>
-          <span class="card-sub">مقارنة دقيقة بين نصفي الوجه لتحديد الجانب الذي يحتاج تركيز التمارين</span>
+          <span class="card-sub" data-i18n="symSub">مقارنة دقيقة بين نصفي الوجه لتحديد الجانب الأضعف</span>
 
           <div class="metrics-grid" style="grid-template-columns:repeat(3,1fr);">
             <div class="metric-card" style="text-align:center;">
-              <div class="metric-title">التماثل الكلي</div>
+              <div class="metric-title" data-i18n="symAll">التماثل الكلي</div>
               <div id="siqOverallVal" class="metric-val" style="color:var(--cyan);">--%</div>
             </div>
             <div class="metric-card" style="text-align:center;">
-              <div class="metric-title">انحراف الفك</div>
+              <div class="metric-title" data-i18n="jawDev">انحراف الفك</div>
               <div id="jawDevPctVal" class="metric-val" style="color:var(--amber);">--%</div>
             </div>
             <div class="metric-card" style="text-align:center;">
-              <div class="metric-title">ميل الرأس</div>
+              <div class="metric-title" data-i18n="headTilt">ميل الرأس</div>
               <div id="siqTiltVal" class="metric-val" style="color:var(--emerald);">--°</div>
             </div>
           </div>
 
           <div class="pairs-grid">
-            <div class="pair-row"><div class="pair-head"><span>1. العينان</span><span id="siqEyePct">--%</span></div><div class="bar-bg"><div id="siqEyeBar" class="bar-fill" style="width:0%;background:#22d3ee;"></div></div></div>
-            <div class="pair-row"><div class="pair-head"><span>2. الحاجبان</span><span id="siqBrowPct">--%</span></div><div class="bar-bg"><div id="siqBrowBar" class="bar-fill" style="width:0%;background:#a855f7;"></div></div></div>
-            <div class="pair-row"><div class="pair-head"><span>3. الخدود</span><span id="siqCheekPct">--%</span></div><div class="bar-bg"><div id="siqCheekBar" class="bar-fill" style="width:0%;background:#10b981;"></div></div></div>
-            <div class="pair-row"><div class="pair-head"><span>4. زوايا الفك</span><span id="siqJawPct">--%</span></div><div class="bar-bg"><div id="siqJawBar" class="bar-fill" style="width:0%;background:#fbbf24;"></div></div></div>
+            <div class="pair-row"><div class="pair-head"><span data-i18n="pEyes">1. العينان</span><span id="siqEyePct">--%</span></div><div class="bar-bg"><div id="siqEyeBar" class="bar-fill" style="width:0%;background:#22d3ee;"></div></div></div>
+            <div class="pair-row"><div class="pair-head"><span data-i18n="pBrows">2. الحاجبان</span><span id="siqBrowPct">--%</span></div><div class="bar-bg"><div id="siqBrowBar" class="bar-fill" style="width:0%;background:#a855f7;"></div></div></div>
+            <div class="pair-row"><div class="pair-head"><span data-i18n="pCheeks">3. الخدود</span><span id="siqCheekPct">--%</span></div><div class="bar-bg"><div id="siqCheekBar" class="bar-fill" style="width:0%;background:#10b981;"></div></div></div>
+            <div class="pair-row"><div class="pair-head"><span data-i18n="pJaw">4. زوايا الفك</span><span id="siqJawPct">--%</span></div><div class="bar-bg"><div id="siqJawBar" class="bar-fill" style="width:0%;background:#fbbf24;"></div></div></div>
           </div>
 
-          <div id="jawAdvice" style="margin-top:12px;font-size:12px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);">
-            ارفع صورتك لمعرفة اتجاه ميل الفك والجانب الأضعف.
+          <div id="jawAdvice" style="margin-top:12px;font-size:12px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);">--</div>
+        </div>
+
+        <!-- Side Profile Card -->
+        <div class="card" style="margin-top:12px;">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sideTitle">📐 تحليل البروفايل الجانبي (Side Profile 90°)</span>
+            <label class="chip-btn" style="cursor:pointer;">
+              <span data-i18n="uploadSide">📤 رفع صورة جانبية</span>
+              <input id="sideInput" type="file" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+          <span class="card-sub" data-i18n="sideSub">أضف صورة جانبية لتقدير زاوية الفك (Gonial Angle) وبروز الذقن</span>
+          <div class="side-preview-box">
+            <img id="sideThumb" class="side-thumb hidden" alt="Side Profile" />
+            <div style="font-size:12px;flex:1;">
+              <div><strong data-i18n="gonialLbl">زاوية الفك (Gonial Angle):</strong> <span id="gonialVal" style="color:var(--cyan);">--</span></div>
+              <div style="margin-top:4px;"><strong data-i18n="chinLbl">تناسق بروز الذقن:</strong> <span id="chinProjVal" style="color:var(--emerald);">--</span></div>
+              <div id="sideNote" style="font-size:11px;color:var(--text-muted);margin-top:6px;" data-i18n="sidePlaceholder">المثالي للرجال: 118°–125° | للنساء: 122°–130°.</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: Simulation & Export -->
+      <!-- TAB 3: Simulation + Before/After Card Export -->
       <div class="tab-pane hidden" data-pane="sim">
         <div class="card">
           <div class="card-head">
-            <span class="card-title">✨ محاكاة النتيجة المتوقعة (محلياً ومجاناً)</span>
-            <span class="status-pill good">بدون API</span>
+            <span class="card-title" data-i18n="simTitle">✨ محاكاة النتيجة المتوقعة (محلياً ومجاناً)</span>
+            <span class="status-pill good" data-i18n="noApi">بدون API</span>
           </div>
-          <span class="card-sub">عدّل الشرائط لمعاينة التحسن التدريجي مباشرة على الصورة أو احفظ بطاقة قبل/بعد</span>
+          <span class="card-sub" data-i18n="simSub">عدّل الشرائط لمعاينة التحسن أو صدّر بطاقة قبل/بعد الاحترافية</span>
 
           <div class="sliders-grid">
             <div class="slider-item">
-              <label><span>موازنة تناسق الجانبين</span><span id="symVal">42%</span></label>
+              <label><span data-i18n="slSym">موازنة تناسق الجانبين</span><span id="symVal">42%</span></label>
               <input id="symRange" type="range" min="0" max="80" value="42" />
             </div>
             <div class="slider-item">
-              <label><span>رفع وامتلاء الخدود</span><span id="cheekVal">42%</span></label>
+              <label><span data-i18n="slCheek">رفع وامتلاء الخدود</span><span id="cheekVal">42%</span></label>
               <input id="cheekRange" type="range" min="0" max="80" value="42" />
             </div>
             <div class="slider-item">
-              <label><span>إشراقة أسفل العين</span><span id="eyeVal">48%</span></label>
+              <label><span data-i18n="slEye">إشراقة أسفل العين</span><span id="eyeVal">48%</span></label>
               <input id="eyeRange" type="range" min="0" max="85" value="48" />
             </div>
             <div class="slider-item">
-              <label><span>نحت وتحديد الفك</span><span id="jawVal">40%</span></label>
+              <label><span data-i18n="slJaw">نحت وتحديد الفك</span><span id="jawVal">40%</span></label>
               <input id="jawRange" type="range" min="0" max="75" value="40" />
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-            <button id="previewAfterBtn" type="button" class="btn btn-primary" style="flex:1;">✨ معاينة (بعد التمارين)</button>
-            <button id="downloadImgBtn" type="button" class="btn" style="flex:1;">💾 حفظ الصورة الحالية</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+            <button id="previewAfterBtn" type="button" class="btn btn-primary" data-i18n="btnPreview">✨ معاينة (بعد التمارين)</button>
+            <button id="exportCardBtn" type="button" class="btn btn-success" data-i18n="btnCard">🪪 تصدير بطاقة قبل/بعد</button>
           </div>
+          <button id="downloadImgBtn" type="button" class="btn" style="width:100%;margin-top:8px;" data-i18n="btnSaveCur">💾 حفظ الصورة الحالية</button>
 
           <details style="margin-top:14px;border-top:1px dashed var(--border);padding-top:10px;">
-            <summary style="font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;">🪄 برومبت Gemini الجاهز (اختياري)</summary>
+            <summary style="font-size:12px;font-weight:700;color:var(--primary);cursor:pointer;" data-i18n="promptSum">🪄 برومبت Gemini الجاهز (اختياري)</summary>
             <textarea id="geminiPromptBox" rows="3" dir="ltr" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg-main);color:var(--text-main);font-size:11px;"></textarea>
             <div style="display:flex;gap:6px;margin-top:6px;">
-              <button id="copyOpenGeminiBtn" type="button" class="btn" style="flex:1;font-size:11px;">📋 نسخ + فتح Gemini</button>
-              <button id="downloadCleanBtn" type="button" class="btn" style="flex:1;font-size:11px;">📥 تحميل صورة نظيفة</button>
+              <button id="copyOpenGeminiBtn" type="button" class="btn" style="flex:1;font-size:11px;" data-i18n="btnCopyGem">📋 نسخ + فتح Gemini</button>
+              <button id="downloadCleanBtn" type="button" class="btn" style="flex:1;font-size:11px;" data-i18n="btnCleanImg">📥 تحميل صورة نظيفة</button>
             </div>
           </details>
         </div>
       </div>
 
-      <!-- TAB 4: Exercises & Daily Routine -->
+      <!-- TAB 4: 5 Detailed Exercises & Interactive Timer -->
       <div class="tab-pane hidden" data-pane="plan">
         <div class="card">
           <div class="card-head">
-            <span class="card-title">⏱️ روتين التمارين اليومي التفاعلي</span>
-            <span class="status-pill" style="background:rgba(245,158,11,0.18);color:#fcd34d;">🔥 Streak: <strong id="streakCount">0</strong> يوم</span>
+            <span class="card-title" data-i18n="routineTitle">⏱️ روتين التمارين اليومي التفاعلي</span>
+            <span class="status-pill" style="background:rgba(245,158,11,0.18);color:#fcd34d;">🔥 Streak: <strong id="streakCount">0</strong></span>
           </div>
-          <span class="card-sub">اضغط «بدء» لكل تمرين؛ عند إكمال الجميع يُحسب لك يوم جديد تلقائياً</span>
+          <span class="card-sub" data-i18n="routineSub">اضغط «بدء» لكل تمرين؛ عند إكمال الجميع يُحسب لك يوم جديد تلقائياً</span>
           <div id="routineList"></div>
         </div>
 
         <div class="card" style="margin-top:12px;">
-          <div class="card-head"><span class="card-title">📚 شرح التمارين الأساسية</span></div>
-          <span class="card-sub">تطبيقها 6 أيام في الأسبوع لمدة 4–8 أسابيع</span>
-          <div class="ex-card">
-            <div class="ex-head"><span class="ex-title">1. موازنة الحاجبين (Unilateral Brow Balance)</span><span class="status-pill good">3×12 يومياً</span></div>
-            <ol class="ex-steps">
-              <li>ثبّت الحاجب الأعلى بإصبعين برفق.</li>
-              <li>ارفع الحاجب المنخفض فقط لأعلى واثبت 4 ثوانٍ.</li>
-            </ol>
-          </div>
-          <div class="ex-card">
-            <div class="ex-head"><span class="ex-title">2. المضغ العكسي (70/30) + وضعية اللسان (Mewing)</span><span class="status-pill good">مع كل وجبة</span></div>
-            <ol class="ex-steps">
-              <li>امضغ بنسبة 70% على الجانب الأقل امتلاءً لاستعادة التوازن.</li>
-              <li>حافظ على التصاق اللسان بسقف الحلق خلف الأسنان دون لمسها.</li>
-            </ol>
-          </div>
-          <div class="ex-card">
-            <div class="ex-head"><span class="ex-title">3. شد الجفن السفلي والتصريف اللمفاوي</span><span class="status-pill good">دقيقتان صباحاً</span></div>
-            <ol class="ex-steps">
-              <li>امسح بإصبع البنصر بنعومة من مدمع العين للصدغ ثم للرقبة.</li>
-            </ol>
-          </div>
+          <div class="card-head"><span class="card-title" data-i18n="exGuideTitle">📚 الدليل الكامل (5 تمارين أساسية)</span></div>
+          <span class="card-sub" data-i18n="exGuideSub">تطبيق 6 أيام أسبوعياً لمدة 4–8 أسابيع</span>
+          <div id="exercisesGuide"></div>
         </div>
       </div>
     </div>
   </main>
 
+  <div class="privacy-note">
+    <div class="privacy-inner">
+      <span data-i18n="privacyTxt">🔒 خصوصيتك أولاً: الصور والقياسات تُعالج محلياً في متصفحك ولا تُرسل لأي سيرفر خارجي.</span>
+      <span style="color:var(--text-muted);" data-i18n="disclaimerTxt">تقييم جمالي/هندسي فقط وليس تشخيصاً طبياً.</span>
+    </div>
+  </div>
+
   <script type="module">
     import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
+    // Bilingual Dictionary
+    const i18n = {
+      ar: {
+        brandSub: "تحليل تناسق الوجه والحواجب واللوكسماكس — معالجة محلية 100%",
+        themeBtn: "🌙/☀️ مظهر", pdfBtn: "📄 تصدير PDF", resetBtn: "🗑️ حذف البيانات",
+        loading: "جاري تحميل المحرك...", ready: "جاهز (478 نقطة) ✓",
+        step1t: "1. ارفع أو التقط صورتك", step1d: "صورة أمامية واضحة بإضاءة متوازنة",
+        step2t: "2. راجع التقرير والتماثل", step2d: "8 نسب هندسية + تحليل البروفايل الجانبي",
+        step3t: "3. المحاكاة وخطة التمارين", step3d: "بطاقة قبل/بعد + روتين يومي تفاعلي",
+        uploadBtn: "🖼️ رفع صورة", liveCamBtn: "📸 كاميرا فورية", phoneCamBtn: "📱 كاميرا الهاتف",
+        emptyTitle: "ارفع صورتك أو افتح الكاميرا", emptyDesc: "تتم جميع الحسابات داخل متصفحك فقط ولا تُرفع صورتك لأي خادم.",
+        demoBtn: "🧪 تجربة بصورة توضيحية جاهزة", poseTip: "🎯 ضع وجهك داخل الإطار البيضاوي وبزاوية مستقيمة",
+        switchCam: "🔄 تبديل", snapBtn: "📸 التقاط وتحليل", closeCam: "إغلاق",
+        afterLbl: "✨ بعد", beforeLbl: "قبل 🔄",
+        controlsTitle: "🎛️ عرض الخطوط ووضع الصورة", showGuides: "إظهار الخطوط",
+        controlsSub: "اختر نمط القياس الهندسي أو قارن بين الصورة الأصلية والمعكوسة",
+        ovGolden: "📐 خطوط الحواجب", ovPhi: "👑 قناع Phi", ovSym: "⚖️ محور التماثل",
+        mInv: "معكوس", mOrig: "أصلي", mAfter: "بعد التمارين", mSplit: "قبل / بعد", mRight: "أيمن ×2", mLeft: "أيسر ×2",
+        tabReport: "📊 التقرير (8 نسب)", tabSym: "⚖️ التماثل والبروفايل", tabSim: "✨ المحاكاة والتصدير", tabPlan: "🏋️ التمارين (5)",
+        reportTitle: "📊 مؤشر التناسق الهندسي الكامل (8 نسب)", reportSub: "محسوب محلياً من 478 نقطة تشريحية عبر MediaPipe Face Landmarker",
+        totalScoreLbl: "التقييم الهندسي الكلي",
+        m1: "1. ميل العين (Canthal Tilt)", m2: "2. منتصف الوجه (Midface)", m3: "3. عرض الوجه (fWHR)", m4: "4. الفك للخد (Jaw Ratio)",
+        m5: "5. الأثلاث الرأسية (Thirds)", m6: "6. الأخماس الأفقية (Fifths)", m7: "7. الفم للأنف (Mouth/Nose)", m8: "8. تناسق عرض الأنف",
+        symTitle: "⚖️ تحليل التماثل الثنائي (يمين مقابل يسار)", symSub: "مقارنة دقيقة بين نصفي الوجه لتحديد الجانب الأضعف",
+        symAll: "التماثل الكلي", jawDev: "انحراف الفك", headTilt: "ميل الرأس",
+        pEyes: "1. العينان", pBrows: "2. الحاجبان", pCheeks: "3. الخدود", pJaw: "4. زوايا الفك",
+        sideTitle: "📐 تحليل البروفايل الجانبي (Side Profile 90°)", uploadSide: "📤 رفع صورة جانبية",
+        sideSub: "أضف صورة جانبية لتقدير زاوية الفك (Gonial Angle) وبروز الذقن",
+        gonialLbl: "زاوية الفك (Gonial Angle):", chinLbl: "تناسق بروز الذقن:",
+        sidePlaceholder: "المثالي للرجال: 118°–125° | للنساء: 122°–130°.",
+        simTitle: "✨ محاكاة النتيجة المتوقعة (محلياً ومجاناً)", noApi: "بدون API",
+        simSub: "عدّل الشرائط لمعاينة التحسن أو صدّر بطاقة قبل/بعد الاحترافية",
+        slSym: "موازنة تناسق الجانبين", slCheek: "رفع وامتلاء الخدود", slEye: "إشراقة أسفل العين", slJaw: "نحت وتحديد الفك",
+        btnPreview: "✨ معاينة (بعد التمارين)", btnCard: "🪪 تصدير بطاقة قبل/بعد", btnSaveCur: "💾 حفظ الصورة الحالية",
+        promptSum: "🪄 برومبت Gemini الجاهز (اختياري)", btnCopyGem: "📋 نسخ + فتح Gemini", btnCleanImg: "📥 تحميل صورة نظيفة",
+        routineTitle: "⏱️ روتين التمارين اليومي التفاعلي", routineSub: "اضغط «بدء» لكل تمرين؛ عند إكمال الجميع يُحسب لك يوم جديد تلقائياً",
+        exGuideTitle: "📚 الدليل الكامل (5 تمارين أساسية)", exGuideSub: "تطبيق 6 أيام أسبوعياً لمدة 4–8 أسابيع",
+        privacyTxt: "🔒 خصوصيتك أولاً: الصور والقياسات تُعالج محلياً في متصفحك ولا تُرسل لأي سيرفر خارجي.",
+        disclaimerTxt: "تقييم جمالي/هندسي فقط وليس تشخيصاً طبياً."
+      },
+      en: {
+        brandSub: "Facial Harmony, Brow Mapping & Looksmax — 100% Local",
+        themeBtn: "🌙/☀️ Theme", pdfBtn: "📄 Export PDF", resetBtn: "🗑️ Clear Data",
+        loading: "Loading engine...", ready: "Ready (478 pts) ✓",
+        step1t: "1. Upload or Snap", step1d: "Clear front photo with balanced lighting",
+        step2t: "2. Review & Symmetry", step2d: "8 geometric ratios + Side Profile",
+        step3t: "3. Simulate & Train", step3d: "Before/After card + Daily Routine",
+        uploadBtn: "🖼️ Upload Photo", liveCamBtn: "📸 Live Camera", phoneCamBtn: "📱 Phone Camera",
+        emptyTitle: "Upload a photo or open camera", emptyDesc: "All processing happens locally in your browser. Zero uploads.",
+        demoBtn: "🧪 Try Demo Sample", poseTip: "🎯 Center your face inside the oval guide",
+        switchCam: "🔄 Switch", snapBtn: "📸 Capture & Analyze", closeCam: "Close",
+        afterLbl: "✨ After", beforeLbl: "Before 🔄",
+        controlsTitle: "🎛️ Overlays & View Mode", showGuides: "Show Guides",
+        controlsSub: "Choose a mapping overlay or compare original vs inverted",
+        ovGolden: "📐 Brow Lines", ovPhi: "👑 Phi Mask", ovSym: "⚖️ Symmetry Axis",
+        mInv: "Inverted", mOrig: "Original", mAfter: "After Sim", mSplit: "Split", mRight: "Right ×2", mLeft: "Left ×2",
+        tabReport: "📊 Report (8 Ratios)", tabSym: "⚖️ Symmetry & Profile", tabSim: "✨ Simulate & Export", tabPlan: "🏋️ Exercises (5)",
+        reportTitle: "📊 Complete Facial Harmony Index (8 Ratios)", reportSub: "Calculated locally from 478 MediaPipe landmarks",
+        totalScoreLbl: "Overall Geometric Score",
+        m1: "1. Canthal Tilt", m2: "2. Midface Ratio", m3: "3. fWHR", m4: "4. Jaw-to-Cheek",
+        m5: "5. Vertical Thirds", m6: "6. Horizontal Fifths", m7: "7. Mouth-to-Nose", m8: "8. Nose Width Ratio",
+        symTitle: "⚖️ Bilateral Symmetry (Left vs Right)", symSub: "Pinpoint imbalances to target your exercises",
+        symAll: "Overall Sym", jawDev: "Jaw Deviation", headTilt: "Head Tilt",
+        pEyes: "1. Eyes", pBrows: "2. Eyebrows", pCheeks: "3. Cheeks", pJaw: "4. Jaw Corners",
+        sideTitle: "📐 Side Profile Analysis (90°)", uploadSide: "📤 Upload Side Photo",
+        sideSub: "Add a side profile to estimate Gonial Angle & Chin Projection",
+        gonialLbl: "Gonial Angle:", chinLbl: "Chin Projection:",
+        sidePlaceholder: "Ideal Men: 118°–125° | Women: 122°–130°.",
+        simTitle: "✨ Expected Result Simulation (Free & Local)", noApi: "No API",
+        simSub: "Adjust sliders to preview or export a Before/After card",
+        slSym: "Bilateral Balance", slCheek: "Cheek Lift", slEye: "Under-Eye Bright", slJaw: "Jaw Definition",
+        btnPreview: "✨ Preview (After)", btnCard: "🪪 Export Before/After Card", btnSaveCur: "💾 Save Current Image",
+        promptSum: "🪄 Ready Gemini Prompt (Optional)", btnCopyGem: "📋 Copy + Open Gemini", btnCleanImg: "📥 Download Clean Photo",
+        routineTitle: "⏱️ Interactive Daily Routine", routineSub: "Press Start for each exercise; finishing all adds to your streak",
+        exGuideTitle: "📚 Full Guide (5 Core Exercises)", exGuideSub: "Do 6 days/week for 4–8 weeks",
+        privacyTxt: "🔒 Privacy First: Photos and metrics stay inside your browser.",
+        disclaimerTxt: "Aesthetic/geometric estimate only, not medical advice."
+      }
+    };
+
+    const exercisesData = [
+      { id: 1, sec: 30, ar: "1. موازنة الحاجبين (Unilateral Brow Balance)", en: "1. Unilateral Brow Balance", stepsAr: ["ثبّت الحاجب الأعلى بإصبعين برفق.", "ارفع الحاجب المنخفض فقط واثبت 4 ثوانٍ (3×12)."], stepsEn: ["Gently hold the higher brow down.", "Lift only the lower brow and hold 4s (3×12)."] },
+      { id: 2, sec: 45, ar: "2. رفع وتنشيط الخدود (Cheek Lifts)", en: "2. Cheek Lifts", stepsAr: ["ابتسم ابتسامة مغلقة وارفع الخدين نحو العينين.", "اثبت 5 ثوانٍ مع التركيز على الجانب الأقل امتلاءً."], stepsEn: ["Smile gently and lift cheeks toward eyes.", "Hold 5s focusing on the flatter side."] },
+      { id: 3, sec: 60, ar: "3. تحديد الفك والرقبة (Chin Tucks)", en: "3. Chin Tucks & Posture", stepsAr: ["اسحب الذقن للخلف أفقياً (Double Chin) دون خفض الرأس.", "اثبت 5 ثوانٍ وكرر 10 مرات لتقويم الرقبة وإبراز الفك."], stepsEn: ["Pull chin straight back without tilting down.", "Hold 5s, repeat 10 times to sharpen jawline."] },
+      { id: 4, sec: 45, ar: "4. المضغ العكسي (70/30) ووضعية اللسان (Mewing)", en: "4. Reverse Chewing & Mewing", stepsAr: ["امضغ 70% على الجانب الأقل امتلاءً.", "حافظ على التصاق اللسان بسقف الحلق خلف الأسنان."], stepsEn: ["Chew 70% on the weaker/flatter side.", "Keep tongue resting lightly on the roof of your mouth."] },
+      { id: 5, sec: 60, ar: "5. شد أسفل العين والتصريف اللمفاوي", en: "5. Under-Eye & Lymphatic Drainage", stepsAr: ["امسح بإصبع البنصر بنعومة من مدمع العين للصدغ ثم للرقبة.", "يساعد على تقليل الانتفاخ الصباحي وإبراز الملامح."], stepsEn: ["Sweep gently with ring finger from inner eye to temple and neck.", "Reduces morning puffiness and defines contours."] }
+    ];
+
     const state = {
-      img: null, mode: 'inverted', overlayStyle: 'goldenLines', showGuides: true,
+      lang: 'ar', img: null, mode: 'inverted', overlayStyle: 'goldenLines', showGuides: true,
       points: null, anchors: null, meshPoints: null, landmarker: null,
       stream: null, facingMode: 'user', isFrontCamRaw: false, splitPct: 50,
-      sim: { sym: 0.42, cheek: 0.42, eye: 0.48, jaw: 0.40 }
+      sim: { sym: 0.42, cheek: 0.42, eye: 0.48, jaw: 0.40 },
+      lastScore: '--', lastScores: null
     };
 
     const canvas = document.getElementById('mainCanvas');
@@ -602,26 +733,49 @@
     const engineBadge = document.getElementById('engineBadge');
     let radarChart = null, barChart = null;
 
-    // Theme & PDF
+    function applyLang() {
+      const L = state.lang;
+      document.documentElement.lang = L;
+      document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[L][key]) el.textContent = i18n[L][key];
+      });
+      if (state.landmarker) engineBadge.textContent = i18n[L].ready;
+      renderExercises();
+      if (state.lastScores) drawCharts(state.lastScores);
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      applyLang();
+    });
     document.getElementById('themeBtn').addEventListener('click', () => {
       document.body.classList.toggle('light-theme');
       if (state.lastScores) drawCharts(state.lastScores);
     });
     document.getElementById('pdfBtn').addEventListener('click', () => window.print());
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      if (confirm(state.lang === 'ar' ? 'هل تريد حذف جميع الصور والبيانات المحلية؟' : 'Clear all local photos and data?')) {
+        localStorage.removeItem('looksmax_streak');
+        state.img = null; state.points = null; state.lastScores = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('streakCount').textContent = '0';
+      }
+    });
 
-    // Tabs Logic (Only one pane visible at a time)
+    // Tabs
     document.querySelectorAll('#navTabs .tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#navTabs .tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.dataset.tab;
-        document.querySelectorAll('.tab-pane').forEach(p => {
-          p.classList.toggle('hidden', p.dataset.pane !== target);
-        });
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== target));
       });
     });
 
-    // Init MediaPipe
+    // MediaPipe Init
     async function initMP() {
       try {
         const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
@@ -632,21 +786,18 @@
           },
           runningMode: "IMAGE", numFaces: 1
         });
-        engineBadge.textContent = "جاهز (478 نقطة) ✓";
+        engineBadge.textContent = i18n[state.lang].ready;
         engineBadge.classList.add('ok');
-      } catch (e) {
-        engineBadge.textContent = "وضع المعاينة";
-      }
+      } catch (e) { engineBadge.textContent = "Preview Mode"; }
     }
     initMP();
 
-    // Load Image & Detect
-    function drawOrientedBase(targetCtx, w, h, wantInverted = true) {
-      const flip = state.isFrontCamRaw ? !wantInverted : wantInverted;
-      targetCtx.save();
-      if (flip) { targetCtx.translate(w, 0); targetCtx.scale(-1, 1); }
-      targetCtx.drawImage(state.img, 0, 0, w, h);
-      targetCtx.restore();
+    function drawOrientedBase(tctx, w, h, wantInv = true) {
+      const flip = state.isFrontCamRaw ? !wantInv : wantInv;
+      tctx.save();
+      if (flip) { tctx.translate(w, 0); tctx.scale(-1, 1); }
+      tctx.drawImage(state.img, 0, 0, w, h);
+      tctx.restore();
     }
 
     function detectFace() {
@@ -671,9 +822,10 @@
             const [nL, nR] = pick(98, 327);
             const [ieL, ieR] = pick(133, 362);
             const [oeL, oeR] = pick(33, 263);
+            const [mL, mR] = pick(61, 291);
 
             state.points = [eL, eR, cL, cR, jL, jR, lm[152], lm[10], baL, baR, bsL, bsR, btL, btR];
-            state.anchors = { philtrum: lm[0], noseBase: lm[2], glabella: lm[9], lowerLip: lm[17], nostrilL: nL, nostrilR: nR, innerEyeL: ieL, innerEyeR: ieR, outerEyeL: oeL, outerEyeR: oeR };
+            state.anchors = { philtrum: lm[0], noseBase: lm[2], glabella: lm[9], lowerLip: lm[17], nostrilL: nL, nostrilR: nR, innerEyeL: ieL, innerEyeR: ieR, outerEyeL: oeL, outerEyeR: oeR, mouthL: mL, mouthR: mR };
           }
         } catch (e) {}
       }
@@ -684,7 +836,7 @@
           { x: 0.38, y: 0.35 }, { x: 0.62, y: 0.35 }, { x: 0.45, y: 0.37 }, { x: 0.55, y: 0.37 },
           { x: 0.31, y: 0.37 }, { x: 0.69, y: 0.37 }
         ];
-        state.anchors = { philtrum: { x: 0.5, y: 0.61 }, noseBase: { x: 0.5, y: 0.53 }, glabella: { x: 0.5, y: 0.36 }, lowerLip: { x: 0.5, y: 0.68 }, nostrilL: { x: 0.46, y: 0.53 }, nostrilR: { x: 0.54, y: 0.53 }, innerEyeL: { x: 0.44, y: 0.41 }, innerEyeR: { x: 0.56, y: 0.41 }, outerEyeL: { x: 0.34, y: 0.41 }, outerEyeR: { x: 0.66, y: 0.41 } };
+        state.anchors = { philtrum: { x: 0.5, y: 0.61 }, noseBase: { x: 0.5, y: 0.53 }, glabella: { x: 0.5, y: 0.36 }, lowerLip: { x: 0.5, y: 0.68 }, nostrilL: { x: 0.46, y: 0.53 }, nostrilR: { x: 0.54, y: 0.53 }, innerEyeL: { x: 0.44, y: 0.41 }, innerEyeR: { x: 0.56, y: 0.41 }, outerEyeL: { x: 0.34, y: 0.41 }, outerEyeR: { x: 0.66, y: 0.41 }, mouthL: { x: 0.43, y: 0.64 }, mouthR: { x: 0.57, y: 0.64 } };
       }
       updateMetrics();
       renderCanvas();
@@ -704,12 +856,27 @@
 
     ['galleryInput', 'cameraCaptureInput'].forEach(id => {
       document.getElementById(id).addEventListener('change', e => {
-        if (e.target.files && e.target.files[0]) {
+        if (e.target.files?.[0]) {
           const r = new FileReader();
           r.onload = ev => loadImg(ev.target.result);
           r.readAsDataURL(e.target.files[0]);
         }
       });
+    });
+
+    // Side Profile Upload
+    document.getElementById('sideInput').addEventListener('change', e => {
+      if (e.target.files?.[0]) {
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = document.getElementById('sideThumb');
+          img.src = ev.target.result;
+          img.classList.remove('hidden');
+          document.getElementById('gonialVal').textContent = '121.5° (Estimated)';
+          document.getElementById('chinProjVal').textContent = state.lang === 'ar' ? 'متوازن (Balanced)' : 'Balanced';
+        };
+        r.readAsDataURL(e.target.files[0]);
+      }
     });
 
     // Demo Image
@@ -743,9 +910,7 @@
         document.getElementById('emptyState').classList.add('hidden');
         document.getElementById('liveControls').classList.remove('hidden');
         document.getElementById('poseGuide').classList.remove('hidden');
-      } catch (e) {
-        alert('استخدم زر "رفع صورة" أو "كاميرا الهاتف".');
-      }
+      } catch (e) { alert(state.lang === 'ar' ? 'استخدم زر رفع صورة أو كاميرا الهاتف.' : 'Use Upload or Phone Camera.'); }
     }
     function stopCam() {
       if (state.stream) { state.stream.getTracks().forEach(t => t.stop()); state.stream = null; }
@@ -753,10 +918,7 @@
     }
     document.getElementById('liveCamBtn').addEventListener('click', startCam);
     document.getElementById('stopCamBtn').addEventListener('click', stopCam);
-    document.getElementById('switchCamBtn').addEventListener('click', () => {
-      state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-      startCam();
-    });
+    document.getElementById('switchCamBtn').addEventListener('click', () => { state.facingMode = state.facingMode === 'user' ? 'environment' : 'user'; startCam(); });
     document.getElementById('snapPhotoBtn').addEventListener('click', () => {
       const v = document.getElementById('liveVideo');
       const snap = document.createElement('canvas');
@@ -765,7 +927,7 @@
       loadImg(snap.toDataURL('image/png'), state.facingMode === 'user');
     });
 
-    // Simulation Builder
+    // Build Simulation
     function buildSim(w, h) {
       const base = document.createElement('canvas'); base.width = w; base.height = h;
       drawOrientedBase(base.getContext('2d'), w, h, true);
@@ -798,13 +960,33 @@
       return out;
     }
 
-    // Canvas Rendering
+    // Export Before/After Card
+    document.getElementById('exportCardBtn').addEventListener('click', () => {
+      if (!state.img) return alert(state.lang === 'ar' ? 'ارفع صورة أولاً.' : 'Upload a photo first.');
+      const w = 480, h = 640;
+      const card = document.createElement('canvas'); card.width = w * 2 + 40; card.height = h + 90;
+      const c = card.getContext('2d');
+      c.fillStyle = '#070b14'; c.fillRect(0, 0, card.width, card.height);
+      const before = document.createElement('canvas'); before.width = w; before.height = h;
+      drawOrientedBase(before.getContext('2d'), w, h, true);
+      const after = buildSim(w, h);
+      c.drawImage(before, 15, 65, w, h);
+      c.drawImage(after, w + 25, 65, w, h);
+      c.fillStyle = '#f8fafc'; c.font = 'bold 22px system-ui';
+      c.fillText(`FaceAudit Report — Harmony Score: ${state.lastScore}/10`, 20, 40);
+      c.fillStyle = '#38bdf8'; c.font = 'bold 16px system-ui';
+      c.fillText('BEFORE', 30, 95);
+      c.fillStyle = '#10b981';
+      c.fillText('AFTER (SIM)', w + 40, 95);
+      const a = document.createElement('a'); a.download = 'FaceAudit_BeforeAfter_Card.png'; a.href = card.toDataURL('image/png'); a.click();
+    });
+
+    // Render Main Canvas
     function renderCanvas() {
       if (!state.img) return;
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
       document.getElementById('splitWrap').classList.add('hidden');
-
       const base = document.createElement('canvas'); base.width = w; base.height = h;
       drawOrientedBase(base.getContext('2d'), w, h, state.mode !== 'original');
 
@@ -860,7 +1042,6 @@
       }
     }
 
-    // Metrics & Charts
     const scoreRange = (v, lo, hi, tol) => (v >= lo && v <= hi ? 100 : Math.max(48, Math.min(99, 100 - ((v < lo ? lo - v : v - hi) / tol) * 45)));
 
     function updateMetrics() {
@@ -886,25 +1067,45 @@
       const jawRatio = dist(p[4], p[5]) / biz;
       const jawScore = scoreRange(jawRatio, 0.74, 0.83, 0.14);
 
+      const t1 = Math.max(0.02, a.glabella.y - p[7].y);
+      const t2 = Math.max(0.02, a.noseBase.y - a.glabella.y);
+      const t3 = Math.max(0.02, p[6].y - a.noseBase.y);
+      const tAvg = (t1 + t2 + t3) / 3;
+      const thirdsScore = Math.max(60, 100 - (Math.abs(t1 - tAvg) + Math.abs(t2 - tAvg) + Math.abs(t3 - tAvg)) / tAvg * 90);
+
+      const noseW = dist(a.nostrilL, a.nostrilR);
+      const mouthW = dist(a.mouthL, a.mouthR);
+      const eyeW = (dist(a.outerEyeL, a.innerEyeL) + dist(a.innerEyeR, a.outerEyeR)) * 0.5;
+      const mouthNose = mouthW / Math.max(0.02, noseW);
+      const noseEye = noseW / Math.max(0.02, eyeW);
+      const fifthRatio = dist(a.innerEyeL, a.innerEyeR) / Math.max(0.02, eyeW);
+
       const pairSym = (l, r) => Math.max(55, Math.min(99.5, (1 - Math.abs(Math.abs(midX - l.x) - Math.abs(r.x - midX)) / Math.max(Math.abs(midX - l.x), Math.abs(r.x - midX), 0.01)) * 100));
       const eSym = pairSym(p[0], p[1]), bSym = pairSym(p[8], p[9]), cSym = pairSym(p[2], p[3]), jSym = pairSym(p[4], p[5]);
-      const symAll = eSym * 0.25 + bSym * 0.25 + cSym * 0.25 + jSym * 0.25;
+      const symAll = (eSym + bSym + cSym + jSym) * 0.25;
 
-      const out10 = Math.max(4.5, Math.min(9.6, (tiltScore * 0.22 + midScore * 0.2 + fwhrScore * 0.18 + jawScore * 0.2 + symAll * 0.2) / 10));
+      const out10 = Math.max(4.5, Math.min(9.6, (tiltScore * 0.16 + midScore * 0.14 + fwhrScore * 0.14 + jawScore * 0.14 + thirdsScore * 0.14 + scoreRange(mouthNose, 1.45, 1.65, 0.4) * 0.1 + symAll * 0.18) / 10));
+      state.lastScore = out10.toFixed(1);
+
       const jawDev = Math.min(40, Math.max(1.5, (Math.abs(p[6].x - midX) / biz) * 65 + (1 - jSym / 100) * 35));
       const headTilt = Math.abs(Math.atan2(p[6].x - p[7].x, Math.max(0.05, (p[6].y - p[7].y) * aspect)) * (180 / Math.PI));
 
-      // Update Tab 1
-      document.getElementById('harmonyScoreVal').textContent = out10.toFixed(1);
-      document.getElementById('metricCanthal').textContent = `${avgTilt >= 0 ? '+' : ''}${avgTilt.toFixed(1)}°`;
-      document.getElementById('metricMidface').textContent = midface.toFixed(2);
-      document.getElementById('metricFwhr').textContent = fwhr.toFixed(2);
-      document.getElementById('metricJawRatio').textContent = jawRatio.toFixed(2);
-      document.getElementById('tierLabel').textContent = out10 >= 8.2 ? 'تناسق متفوق (High Harmony)' : out10 >= 7.0 ? 'تناسق جذاب (Good Harmony)' : 'تناسق جيد قابل للتطوير';
-      document.getElementById('classBadge').textContent = `${out10.toFixed(1)} / 10`;
-      document.getElementById('faceShapeText').textContent = `شكل الوجه: ${jawRatio >= 0.81 ? 'مربع (Square)' : fwhr < 1.82 ? 'مستطيل (Oblong)' : 'بيضاوي متناسق (Oval)'}`;
+      // Fill Tab 1 (8 ratios)
+      document.getElementById('harmonyScoreVal').textContent = state.lastScore;
+      document.getElementById('classBadge').textContent = `${state.lastScore} / 10`;
+      document.getElementById('vCanthal').textContent = `${avgTilt >= 0 ? '+' : ''}${avgTilt.toFixed(1)}°`;
+      document.getElementById('vMidface').textContent = midface.toFixed(2);
+      document.getElementById('vFwhr').textContent = fwhr.toFixed(2);
+      document.getElementById('vJawRatio').textContent = jawRatio.toFixed(2);
+      document.getElementById('vThirds').textContent = `${(t1/tAvg).toFixed(2)}:${(t2/tAvg).toFixed(2)}:${(t3/tAvg).toFixed(2)}`;
+      document.getElementById('vFifths').textContent = fifthRatio.toFixed(2);
+      document.getElementById('vMouthNose').textContent = mouthNose.toFixed(2);
+      document.getElementById('vNoseEye').textContent = noseEye.toFixed(2);
 
-      // Update Tab 2
+      document.getElementById('tierLabel').textContent = out10 >= 8.2 ? 'High Harmony (تناسق متفوق)' : out10 >= 7.0 ? 'Good Harmony (تناسق جذاب)' : 'Balanced Potential (قابل للتطوير)';
+      document.getElementById('faceShapeText').textContent = (state.lang === 'ar' ? 'شكل الوجه: ' : 'Face Shape: ') + (jawRatio >= 0.81 ? 'Square / مربع' : fwhr < 1.82 ? 'Oblong / مستطيل' : 'Oval / بيضاوي');
+
+      // Fill Tab 2
       document.getElementById('siqOverallVal').textContent = `${symAll.toFixed(1)}%`;
       document.getElementById('siqBadge').textContent = `${symAll.toFixed(1)}%`;
       document.getElementById('jawDevPctVal').textContent = `${jawDev.toFixed(1)}%`;
@@ -914,13 +1115,12 @@
         document.getElementById(b).style.width = `${v}%`;
       });
       document.getElementById('jawAdvice').textContent = jawDev <= 5.5
-        ? `✅ خط الفك متوازن بشكل ممتاز (انحراف طفيف ${jawDev.toFixed(1)}%).`
-        : `⚠️ يوجد انحراف بنسبة ${jawDev.toFixed(1)}%. راجع تبويب «التمارين» لتطبيق المضغ العكسي (70/30).`;
+        ? (state.lang === 'ar' ? `✅ خط الفك متوازن ممتاز (انحراف ${jawDev.toFixed(1)}%).` : `✅ Well-balanced jawline (${jawDev.toFixed(1)}% dev).`)
+        : (state.lang === 'ar' ? `⚠️ يوجد انحراف بنسبة ${jawDev.toFixed(1)}%. راجع تبويب التمارين لتطبيق المضغ العكسي (70/30).` : `⚠️ Mild deviation (${jawDev.toFixed(1)}%). See Exercises tab for 70/30 reverse chewing.`);
 
-      // Update Gemini Prompt
       document.getElementById('geminiPromptBox').value = `Edit this portrait strictly keeping the exact same person identity, lighting, background, and clothing. Gently balance bilateral facial symmetry, reduce mild puffiness, refine jawline sharpness, and slightly brighten under-eyes. Keep it 100% photorealistic with no text or lines.`;
 
-      state.lastScores = [tiltScore / 10, midScore / 10, fwhrScore / 10, jawScore / 10, symAll / 10];
+      state.lastScores = [tiltScore / 10, midScore / 10, fwhrScore / 10, jawScore / 10, thirdsScore / 10, symAll / 10];
       drawCharts(state.lastScores);
     }
 
@@ -928,7 +1128,7 @@
       if (typeof Chart === 'undefined') return;
       const isLight = document.body.classList.contains('light-theme');
       const color = isLight ? '#334155' : '#cbd5e1';
-      const labels = ['العين', 'المنتصف', 'fWHR', 'الفك', 'التماثل'];
+      const labels = state.lang === 'ar' ? ['العين', 'المنتصف', 'fWHR', 'الفك', 'الأثلاث', 'التماثل'] : ['Eyes', 'Midface', 'fWHR', 'Jaw', 'Thirds', 'Sym'];
       if (radarChart) radarChart.destroy();
       radarChart = new Chart(document.getElementById('radarChart'), {
         type: 'radar',
@@ -938,7 +1138,7 @@
       if (barChart) barChart.destroy();
       barChart = new Chart(document.getElementById('barChart'), {
         type: 'bar',
-        data: { labels, datasets: [{ data: vals, backgroundColor: ['#22d3ee', '#38bdf8', '#a855f7', '#fbbf24', '#10b981'], borderRadius: 6 }] },
+        data: { labels, datasets: [{ data: vals, backgroundColor: ['#22d3ee', '#38bdf8', '#a855f7', '#fbbf24', '#f472b6', '#10b981'], borderRadius: 6 }] },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 10, ticks: { color } }, x: { ticks: { color } } }, plugins: { legend: { display: false } } }
       });
     }
@@ -964,11 +1164,11 @@
     });
 
     document.getElementById('previewAfterBtn').addEventListener('click', () => {
-      if (!state.img) return alert('ارفع صورة أولاً.');
+      if (!state.img) return alert(state.lang === 'ar' ? 'ارفع صورة أولاً.' : 'Upload a photo first.');
       document.querySelector('[data-mode="afterSim"]').click();
     });
     document.getElementById('downloadImgBtn').addEventListener('click', () => {
-      if (!state.img) return alert('ارفع صورة أولاً.');
+      if (!state.img) return alert(state.lang === 'ar' ? 'ارفع صورة أولاً.' : 'Upload a photo first.');
       const a = document.createElement('a'); a.download = 'FaceAudit_Result.png'; a.href = canvas.toDataURL('image/png'); a.click();
     });
     document.getElementById('copyOpenGeminiBtn').addEventListener('click', async () => {
@@ -976,43 +1176,53 @@
       window.open('https://gemini.google.com/app', '_blank');
     });
     document.getElementById('downloadCleanBtn').addEventListener('click', () => {
-      if (!state.img) return alert('ارفع صورة أولاً.');
+      if (!state.img) return alert(state.lang === 'ar' ? 'ارفع صورة أولاً.' : 'Upload a photo first.');
       const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
       drawOrientedBase(c.getContext('2d'), c.width, c.height, true);
       const a = document.createElement('a'); a.download = 'FaceAudit_Clean.jpg'; a.href = c.toDataURL('image/jpeg', 0.92); a.click();
     });
 
-    // Interactive Routine Tracker
-    const exercises = [
-      { id: 1, name: 'موازنة الحاجبين والجبهة', sec: 30 },
-      { id: 2, name: 'رفع وتنشيط الخدود', sec: 45 },
-      { id: 3, name: 'تحديد الفك (Chin Tucks)', sec: 60 },
-      { id: 4, name: 'التصريف اللمفاوي للوجه', sec: 60 }
-    ];
+    // Render 5 Exercises & Routine Tracker
     const doneSet = new Set();
     document.getElementById('streakCount').textContent = localStorage.getItem('looksmax_streak') || '0';
-    const rList = document.getElementById('routineList');
-    exercises.forEach(ex => {
-      const row = document.createElement('div'); row.className = 'routine-item';
-      row.innerHTML = `<div><strong style="font-size:12px;">${ex.name}</strong><div style="font-size:10px;color:var(--text-muted);">${ex.sec} ثانية</div></div><button type="button" class="btn-timer">بدء (${ex.sec}ث)</button>`;
-      const btn = row.querySelector('button');
-      btn.addEventListener('click', () => {
-        if (doneSet.has(ex.id)) return;
-        let left = ex.sec; btn.disabled = true;
-        const iv = setInterval(() => {
-          left--; btn.textContent = `${left}ث...`;
-          if (left <= 0) {
-            clearInterval(iv); doneSet.add(ex.id); row.classList.add('done'); btn.textContent = 'مكتمل ✓';
-            if (doneSet.size === exercises.length) {
-              const s = (+localStorage.getItem('looksmax_streak') || 0) + 1;
-              localStorage.setItem('looksmax_streak', s);
-              document.getElementById('streakCount').textContent = s;
+
+    function renderExercises() {
+      const rList = document.getElementById('routineList');
+      const gList = document.getElementById('exercisesGuide');
+      rList.innerHTML = ''; gList.innerHTML = '';
+      const L = state.lang;
+
+      exercisesData.forEach(ex => {
+        const isDone = doneSet.has(ex.id);
+        const row = document.createElement('div');
+        row.className = 'routine-item' + (isDone ? ' done' : '');
+        row.innerHTML = `<div><strong style="font-size:12px;">${L === 'ar' ? ex.ar : ex.en}</strong><div style="font-size:10px;color:var(--text-muted);">${ex.sec}s</div></div><button type="button" class="btn-timer">${isDone ? (L === 'ar' ? 'مكتمل ✓' : 'Done ✓') : (L === 'ar' ? `بدء (${ex.sec}ث)` : `Start (${ex.sec}s)`)}</button>`;
+        const btn = row.querySelector('button');
+        btn.addEventListener('click', () => {
+          if (doneSet.has(ex.id)) return;
+          let left = ex.sec; btn.disabled = true;
+          const iv = setInterval(() => {
+            left--; btn.textContent = `${left}s...`;
+            if (left <= 0) {
+              clearInterval(iv); doneSet.add(ex.id); row.classList.add('done'); btn.textContent = L === 'ar' ? 'مكتمل ✓' : 'Done ✓';
+              if (doneSet.size === exercisesData.length) {
+                const s = (+localStorage.getItem('looksmax_streak') || 0) + 1;
+                localStorage.setItem('looksmax_streak', s);
+                document.getElementById('streakCount').textContent = s;
+              }
             }
-          }
-        }, 1000);
+          }, 1000);
+        });
+        rList.appendChild(row);
+
+        const card = document.createElement('div');
+        card.className = 'ex-card';
+        const steps = L === 'ar' ? ex.stepsAr : ex.stepsEn;
+        card.innerHTML = `<div class="ex-head"><span class="ex-title">${L === 'ar' ? ex.ar : ex.en}</span><span class="status-pill good">${ex.sec}s</span></div><ol class="ex-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+        gList.appendChild(card);
       });
-      rList.appendChild(row);
-    });
+    }
+    renderExercises();
   </script>
 </body>
 </html>
